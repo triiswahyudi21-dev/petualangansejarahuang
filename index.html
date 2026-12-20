@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#1d4ed8" />
-  <title>Petualangan Sejarah Uang — IPS Kelas 7 | SMP Negeri 3 Besuki</title>
+  <title>Petualangan Sejarah Uang — IPS - SMPN 3 BESUKI</title>
   <!-- Google Fonts dengan fallback sistem agar tetap rapi saat offline -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,6 +57,7 @@
       --slate-700: #334155;
       --slate-600: #475569;
       --slate-500: #64748b;
+      --slate-400: #94a3b8;
       --slate-300: #cbd5e1;
       --slate-200: #e2e8f0;
       --slate-100: #f1f5f9;
@@ -214,6 +215,7 @@
       align-items: center;
       gap: 9px;
       cursor: pointer;
+      user-select: none;
     }
 
     .hud-logo {
@@ -313,7 +315,26 @@
     .icon-btn:hover { background: var(--blue-50); }
     .icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--blue-200); }
     .icon-btn.active { background: var(--gold-100); border-color: var(--gold-500); box-shadow: 0 3px 0 var(--gold-500); }
-    .icon-btn.teacher { background: linear-gradient(135deg, var(--blue-900), var(--blue-700)); color: var(--white); border-color: var(--blue-950); box-shadow: 0 3px 0 var(--blue-950); }
+    .icon-btn.teacher {
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
+      color: var(--white);
+      border-color: var(--blue-950);
+      box-shadow: 0 3px 0 var(--blue-950);
+    }
+    /* Tampilan tombol Menu Guru saat dikunci untuk siswa */
+    .icon-btn.teacher.teacher-locked,
+    .btn.teacher-locked {
+      background: linear-gradient(135deg, var(--slate-600), var(--slate-700)) !important;
+      color: #e2e8f0 !important;
+      border-color: #334155 !important;
+      box-shadow: 0 3px 0 #1e293b !important;
+      cursor: not-allowed !important;
+      opacity: 0.88;
+    }
+
+    .shake-lock {
+      animation: shake 0.38s ease-in-out !important;
+    }
 
     /* =====================================================================
        TOMBOL 3D & KARTU
@@ -361,6 +382,7 @@
 
     .btn-lg { min-height: 54px; padding: 14px 26px; font-size: 1.1rem; border-radius: 18px; }
     .btn-sm { min-height: 38px; padding: 7px 13px; font-size: 0.85rem; border-radius: 12px; }
+    .btn-xs { min-height: 32px; padding: 4px 9px; font-size: 0.76rem; border-radius: 10px; }
 
     .btn-gold {
       background: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-500) 100%);
@@ -402,6 +424,14 @@
     }
     .btn-red:active:not(:disabled) { box-shadow: 0 2px 0 #991b1b; }
 
+    .btn-purple {
+      background: linear-gradient(180deg, #8b5cf6 0%, var(--purple-600) 100%);
+      color: var(--white);
+      border-color: #5b21b6;
+      box-shadow: 0 5px 0 #5b21b6;
+    }
+    .btn-purple:active:not(:disabled) { box-shadow: 0 2px 0 #5b21b6; }
+
     .btn-outline {
       background: var(--white);
       color: var(--blue-900);
@@ -427,9 +457,16 @@
       border-color: var(--blue-600);
       box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
     }
+    .input-field[readonly],
+    .input-field:disabled {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+      cursor: not-allowed;
+    }
 
     /* =====================================================================
-       HALAMAN PEMBUKA (HOME)
+       HALAMAN PEMBUKA (HOME) & GERBANG KODE SISWA
        ===================================================================== */
     .hero-card {
       text-align: center;
@@ -488,7 +525,7 @@
     }
 
     .login-box {
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
       background: linear-gradient(180deg, var(--blue-50), var(--white));
       border: 3px solid var(--blue-200);
@@ -511,6 +548,52 @@
       font-weight: 900;
       color: var(--blue-900);
       margin-bottom: 5px;
+    }
+
+    .gate-banner {
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.45;
+      border: 2.5px solid transparent;
+    }
+    .gate-banner.info {
+      background: var(--blue-50);
+      border-color: var(--blue-200);
+      color: var(--blue-900);
+    }
+    .gate-banner.verified {
+      background: var(--green-50);
+      border-color: var(--green-500);
+      color: var(--green-700);
+    }
+    .gate-banner.blocked {
+      background: var(--red-50);
+      border-color: var(--red-500);
+      color: var(--red-700);
+    }
+    .gate-banner.pending {
+      background: var(--gold-50);
+      border-color: var(--gold-500);
+      color: #854d0e;
+    }
+
+    .code-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--gold-100);
+      color: #854d0e;
+      border: 1.5px solid var(--gold-500);
+      letter-spacing: 0.6px;
+      white-space: nowrap;
     }
 
     .home-buttons {
@@ -924,8 +1007,10 @@
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
     }
 
     /* Banknote security inspector */
@@ -1000,7 +1085,7 @@
     }
 
     /* =====================================================================
-       MODAL, PIN KEYPAD & MENU GURU
+       MODAL, PIN KEYPAD, KONTROL AKSES & MENU GURU
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1028,12 +1113,13 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       animation: screenPop 0.22s ease-out;
     }
-    .modal-panel.wide { max-width: 1020px; }
+    .modal-panel.wide { max-width: 1080px; }
 
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       padding-bottom: 12px;
       margin-bottom: 14px;
@@ -1044,6 +1130,72 @@
       font-family: var(--font-display);
       font-size: 1.25rem;
       color: var(--blue-900);
+    }
+
+    /* Switch / Sakelar Pengaturan Guru */
+    .switch-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2.5px solid var(--blue-200);
+      background: var(--blue-50);
+      margin-bottom: 10px;
+    }
+    .switch-card.locked-on {
+      border-color: var(--red-500);
+      background: var(--red-50);
+    }
+    .switch-card.active-green {
+      border-color: var(--green-500);
+      background: var(--green-50);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 56px;
+      height: 30px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--slate-300);
+      border-radius: 999px;
+      transition: 0.2s;
+      border: 2px solid var(--slate-400);
+    }
+    .toggle-slider::before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+    }
+    .toggle-switch input:checked + .toggle-slider {
+      background-color: var(--green-600);
+      border-color: var(--green-700);
+    }
+    .toggle-switch.danger input:checked + .toggle-slider {
+      background-color: var(--red-600);
+      border-color: var(--red-700);
+    }
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(26px);
     }
 
     /* PIN Keypad */
@@ -1057,7 +1209,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      border: 3px solid var(--blue-300, #93c5fd);
+      border: 3px solid #93c5fd;
       background: var(--slate-100);
       transition: background 0.15s, transform 0.15s;
     }
@@ -1104,7 +1256,7 @@
       color: var(--blue-900);
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
     }
     .teacher-tab.active {
@@ -1124,7 +1276,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     th, td {
       padding: 9px 10px;
@@ -1176,8 +1328,23 @@
       word-break: break-all;
     }
 
+    /* Kisi cetak kartu kode siswa */
+    .cards-print-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .student-access-card {
+      border: 2px dashed #1e3a8a;
+      border-radius: 12px;
+      padding: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      background: #ffffff;
+    }
+
     /* =====================================================================
-       AREA CETAK SERTIFIKAT & PDF LAPORAN GURU
+       AREA CETAK SERTIFIKAT, PDF LAPORAN GURU & KARTU KODE SISWA
        ===================================================================== */
     #print-report-area { display: none; }
     .print-only-header { display: none; }
@@ -1190,8 +1357,10 @@
       #bg-particles, #confetti-canvas, #toast-container, #game-hud, .no-print, .modal-backdrop {
         display: none !important;
       }
-      body.print-mode-report #app-shell { display: none !important; }
-      body.print-mode-report #print-report-area { display: block !important; padding: 12px; }
+      body.print-mode-report #app-shell,
+      body.print-mode-cards #app-shell { display: none !important; }
+      body.print-mode-report #print-report-area,
+      body.print-mode-cards #print-report-area { display: block !important; padding: 12px; }
       body.print-mode-cert #print-report-area { display: none !important; }
       body.print-mode-cert #screen-home,
       body.print-mode-cert #screen-map,
@@ -1213,6 +1382,7 @@
       .hud-title { font-size: 0.9rem; }
       .pill { font-size: 0.74rem; padding: 5px 9px; }
       .icon-btn { min-width: 36px; min-height: 36px; padding: 0 8px; font-size: 0.78rem; }
+      .switch-card { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -1228,11 +1398,11 @@
   <div id="app-shell">
     <!-- HUD Navigasi Atas -->
     <header id="game-hud" class="no-print">
-      <div class="hud-brand" onclick="goHome()" role="button" tabindex="0" title="Kembali ke Halaman Pembuka">
+      <div class="hud-brand" id="hud-brand-trigger" onclick="onHudBrandClick()" role="button" tabindex="0" title="Kembali ke Halaman Pembuka">
         <div class="hud-logo">🪙</div>
         <div>
           <div class="hud-title">PETUALANGAN SEJARAH UANG</div>
-          <div class="hud-sub">IPS Kelas 7 • SMP Negeri 3 Besuki</div>
+          <div class="hud-sub">IPS - SMPN 3 BESUKI</div>
         </div>
       </div>
 
@@ -1250,7 +1420,7 @@
         <button type="button" class="icon-btn" id="btn-home-nav" onclick="goMap()" title="Peta Zona" style="display:none;">🗺️ Peta</button>
         <button type="button" class="icon-btn" id="btn-music-toggle" onclick="toggleMusic()" title="Aktifkan/Matikan Musik Latar">🔇</button>
         <button type="button" class="icon-btn active" id="btn-sfx-toggle" onclick="toggleSfx()" title="Aktifkan/Matikan Efek Suara">🔊</button>
-        <button type="button" class="icon-btn teacher" onclick="openTeacherLogin()" title="Menu Khusus Guru">🔒 Guru</button>
+        <button type="button" class="icon-btn teacher" id="hud-teacher-btn" onclick="openTeacherLogin()" title="Menu Khusus Guru">🔒 Guru</button>
       </div>
     </header>
 
@@ -1259,7 +1429,7 @@
          ================================================================ -->
     <main id="screen-home" class="screen active">
       <section class="card hero-card">
-        <div class="school-badge">🏫 SMP NEGERI 3 BESUKI • IPS SMP KELAS 7</div>
+        <div class="school-badge">🏫 IPS - SMPN 3 BESUKI</div>
         <h1 class="hero-title">PETUALANGAN<br />SEJARAH UANG</h1>
         <p class="hero-subtitle">Jelajahi perjalanan uang dari masa barter hingga QRIS modern melalui 6 zona seru, misi interaktif, dan tantangan berhadiah bintang!</p>
 
@@ -1326,40 +1496,68 @@
           </div>
         </div>
 
-        <!-- Form Nama & Kelas Siswa -->
+        <!-- Kotak Login & Verifikasi Identitas / Kode Khusus Siswa -->
         <div class="login-box">
-          <div class="login-grid">
-            <div>
-              <label class="form-label" for="player-class-input">Pilih Kelas</label>
-              <select id="player-class-input" class="input-field" onchange="onHomeClassChanged()">
-                <option value="7A">7A</option><option value="7B">7B</option><option value="7C">7C</option><option value="7D">7D</option>
-                <option value="8A">8A</option><option value="8B">8B</option><option value="8C">8C</option><option value="8D">8D</option>
-                <option value="9A">9A</option><option value="9B">9B</option><option value="9C">9C</option><option value="9D">9D</option>
+          <!-- Banner status gerbang akses siswa -->
+          <div id="home-gate-banner" class="gate-banner info" style="display:none;"></div>
+
+          <!-- Area Verifikasi Kode Khusus Siswa (muncul saat mode link khusus siswa atau wajib kode) -->
+          <div id="student-code-verify-panel" style="display:none; margin-bottom:12px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
+              <div>
+                <label class="form-label" for="student-code-input">🎫 Kode Akses Siswa</label>
+                <input type="text" id="student-code-input" class="input-field" placeholder="Contoh: 7A-K9M4" maxlength="20" style="text-transform:uppercase; font-family:ui-monospace,monospace;" autocomplete="off" />
+              </div>
+              <div>
+                <label class="form-label" for="student-verify-name-input">🪪 Konfirmasi Nama Lengkap / ID Siswa</label>
+                <input type="text" id="student-verify-name-input" class="input-field" placeholder="Ketik namamu atau ID/NISN..." maxlength="60" autocomplete="off" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+              <button type="button" class="btn btn-green btn-sm" id="btn-verify-student" onclick="verifyStudentAccess()">✅ Verifikasi Identitas</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-retry-gate-cloud" style="display:none;" onclick="retryCloudConnect()">↻ Muat Ulang Data Cloud</button>
+              <span id="student-verify-msg" style="font-size:0.8rem; font-weight:800; color:var(--red-600);"></span>
+            </div>
+          </div>
+
+          <!-- Form Nama & Kelas Standar (otomatis terkunci saat terverifikasi kode siswa) -->
+          <div id="standard-login-fields">
+            <div class="login-grid">
+              <div>
+                <label class="form-label" for="player-class-input">Pilih Kelas</label>
+                <select id="player-class-input" class="input-field" onchange="onHomeClassChanged()">
+                  <option value="7A">7A</option><option value="7B">7B</option><option value="7C">7C</option><option value="7D">7D</option>
+                  <option value="8A">8A</option><option value="8B">8B</option><option value="8C">8C</option><option value="8D">8D</option>
+                  <option value="9A">9A</option><option value="9B">9B</option><option value="9C">9C</option><option value="9D">9D</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="player-name-input">Nama Lengkap Pemain</label>
+                <input type="text" id="player-name-input" class="input-field" list="roster-datalist" placeholder="Ketik atau pilih namamu..." maxlength="60" />
+                <datalist id="roster-datalist"></datalist>
+              </div>
+            </div>
+
+            <div id="roster-picker-wrap" style="display:none; margin-top:6px;">
+              <label class="form-label" for="roster-select-input">Atau Pilih Nama dari Daftar Kelas:</label>
+              <select id="roster-select-input" class="input-field" onchange="onSelectRosterName()">
+                <option value="">-- Pilih namamu di sini --</option>
               </select>
             </div>
-            <div>
-              <label class="form-label" for="player-name-input">Nama Lengkap Pemain</label>
-              <input type="text" id="player-name-input" class="input-field" list="roster-datalist" placeholder="Ketik atau pilih namamu..." maxlength="60" />
-              <datalist id="roster-datalist"></datalist>
-            </div>
           </div>
 
-          <div id="roster-picker-wrap" style="display:none; margin-top:6px;">
-            <label class="form-label" for="roster-select-input">Atau Pilih Nama dari Daftar Kelas:</label>
-            <select id="roster-select-input" class="input-field" onchange="onSelectRosterName()">
-              <option value="">-- Pilih namamu di sini --</option>
-            </select>
-          </div>
+          <!-- Ringkasan siswa terverifikasi lewat kode/link -->
+          <div id="verified-student-summary" style="display:none; margin-top:8px; padding:10px 12px; border-radius:14px; background:var(--green-50); border:2px solid var(--green-500); font-size:0.84rem; font-weight:800; color:var(--green-700);"></div>
 
-          <div style="font-size:0.78rem; font-weight:800; color:var(--slate-600); margin-top:8px;" id="home-cloud-info">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--slate-600); margin-top:10px;" id="home-cloud-info">
             ☁️ Menghubungkan ke cloud untuk sinkronisasi otomatis hasil belajar...
           </div>
         </div>
 
         <div class="home-buttons">
-          <button type="button" class="btn btn-gold btn-lg" onclick="startAdventure()">🚀 MULAI PETUALANGAN</button>
+          <button type="button" class="btn btn-gold btn-lg" id="btn-start-adventure" onclick="startAdventure()">🚀 MULAI PETUALANGAN</button>
           <button type="button" class="btn btn-blue btn-lg" onclick="openModal('modal-guide')">📘 PETUNJUK PERMAINAN</button>
-          <button type="button" class="btn btn-orange btn-lg" onclick="openTeacherLogin()">🔐 MENU GURU</button>
+          <button type="button" class="btn btn-orange btn-lg" id="home-teacher-btn" onclick="openTeacherLogin()">🔐 MENU GURU</button>
         </div>
       </section>
 
@@ -1369,8 +1567,8 @@
           <div><div style="font-weight:900; color:var(--blue-900); font-size:0.9rem;">6 Zona Sejarah</div><div style="font-size:0.76rem; font-weight:700; color:var(--slate-600);">Barter hingga QRIS</div></div>
         </div>
         <div class="feature-chip">
-          <div class="feature-chip-icon">🎮</div>
-          <div><div style="font-weight:900; color:var(--blue-900); font-size:0.9rem;">6 Model Game</div><div style="font-size:0.76rem; font-weight:700; color:var(--slate-600);">Barter, Tebak, Kronologi, dll</div></div>
+          <div class="feature-chip-icon">🎫</div>
+          <div><div style="font-weight:900; color:var(--blue-900); font-size:0.9rem;">Akses Kode Unik</div><div style="font-size:0.76rem; font-weight:700; color:var(--slate-600);">Link aman per siswa</div></div>
         </div>
         <div class="feature-chip">
           <div class="feature-chip-icon">🧠</div>
@@ -1441,8 +1639,8 @@
     <main id="screen-result" class="screen">
       <section class="card result-hero">
         <div class="print-only-header">
-          <div style="font-size:1.25rem; font-weight:900;">SMP NEGERI 3 BESUKI</div>
-          <div style="font-size:0.9rem; font-weight:700;">Sertifikat Capaian Game Edukasi IPS Kelas 7 — Petualangan Sejarah Uang</div>
+          <div style="font-size:1.25rem; font-weight:900;">IPS - SMPN 3 BESUKI</div>
+          <div style="font-size:0.9rem; font-weight:700;">Sertifikat Capaian Game Edukasi — Petualangan Sejarah Uang</div>
         </div>
 
         <div id="result-medal-svg" style="margin:0 auto 8px; width:108px; height:108px;"></div>
@@ -1482,7 +1680,7 @@
     </main>
   </div>
 
-  <!-- AREA CETAK PDF REKAP GURU -->
+  <!-- AREA CETAK PDF REKAP GURU & KARTU KODE SISWA -->
   <div id="print-report-area"></div>
 
   <!-- =================================================================
@@ -1496,8 +1694,8 @@
       </div>
       <div style="display:flex; flex-direction:column; gap:10px; font-weight:700; color:var(--slate-700); line-height:1.55; font-size:0.93rem;">
         <div style="background:var(--blue-50); border:2px solid var(--blue-200); border-radius:14px; padding:12px;">
-          <strong style="color:var(--blue-900);">1. Pilih Kelas &amp; Nama</strong><br />
-          Pilih kelasmu (<strong>7A–9D</strong>) dan ketik atau pilih nama lengkapmu di halaman pembuka sebelum menekan <strong>MULAI PETUALANGAN</strong>.
+          <strong style="color:var(--blue-900);">1. Masuk dengan Identitas / Link Khusus Siswa</strong><br />
+          Jika Bapak/Ibu Guru membagikan tautan khusus atau <strong>Kode Akses Siswa</strong>, buka tautan pribadimu lalu konfirmasi nama lengkap/ID yang sesuai.
         </div>
         <div style="background:var(--gold-50); border:2px solid var(--gold-400); border-radius:14px; padding:12px;">
           <strong style="color:#854d0e;">2. Pelajari &amp; Taklukkan 6 Zona</strong><br />
@@ -1509,7 +1707,7 @@
         </div>
         <div style="background:var(--orange-100); border:2px solid var(--orange-400); border-radius:14px; padding:12px;">
           <strong style="color:var(--orange-700);">4. Penyimpanan Cloud Otomatis</strong><br />
-          Setelah seluruh misi selesai, hasilmu akan langsung tercatat secara online untuk Bapak/Ibu Guru dan kamu bisa mencetak sertifikat hasil belajarmu.
+          Setelah seluruh misi selesai, hasilmu akan langsung tercatat secara online sesuai nama &amp; kode pribadimu untuk Bapak/Ibu Guru.
         </div>
       </div>
       <div style="text-align:right; margin-top:16px;">
@@ -1544,7 +1742,7 @@
         <button type="button" class="icon-btn" onclick="closeModal('modal-pin')">✖</button>
       </div>
       <p style="font-size:0.86rem; font-weight:800; color:var(--slate-600); margin-bottom:6px;">
-        Masukkan PIN rahasia guru untuk membuka rekap nilai &amp; pengaturan data siswa.
+        Masukkan PIN rahasia guru untuk membuka rekap nilai, kode siswa &amp; pengaturan kunci.
       </p>
       <div class="pin-dots" id="pin-dots">
         <span class="pin-dot"></span>
@@ -1588,17 +1786,19 @@
           <h3 class="modal-title">👨‍🏫 Dashboard Guru — SMP Negeri 3 Besuki</h3>
           <div id="teacher-cloud-bar" style="font-size:0.78rem; font-weight:800; color:var(--blue-700);">Menghubungkan ke cloud...</div>
           <div id="teacher-cloud-uid" style="font-size:0.7rem; font-weight:700; color:var(--slate-500); font-family:monospace;"></div>
+          <div id="teacher-lock-pill-status" style="margin-top:4px;"></div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-orange btn-sm" onclick="openShareModal()">📲 Link HP Siswa</button>
+          <button type="button" class="btn btn-orange btn-sm" onclick="openShareModal()">📲 Link &amp; Cloud</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="openChangePinModal()">🔑 Ganti PIN</button>
-          <button type="button" class="btn btn-red btn-sm" onclick="logoutTeacher()">🔒 Kunci &amp; Keluar</button>
+          <button type="button" class="btn btn-red btn-sm" onclick="lockAndLogoutTeacher()">🔒 Kunci &amp; Keluar</button>
         </div>
       </div>
 
       <div class="teacher-tabs">
         <button type="button" class="teacher-tab active" id="ttab-rekap" onclick="switchTeacherTab('rekap')">📊 Rekap Nilai</button>
-        <button type="button" class="teacher-tab" id="ttab-roster" onclick="switchTeacherTab('roster')">📥 Data Siswa (Excel / Paste)</button>
+        <button type="button" class="teacher-tab" id="ttab-roster" onclick="switchTeacherTab('roster')">🎫 Data Siswa &amp; Kode</button>
+        <button type="button" class="teacher-tab" id="ttab-access" onclick="switchTeacherTab('access')">🔐 Kunci &amp; Akses Link</button>
         <button type="button" class="teacher-tab" id="ttab-bank" onclick="switchTeacherTab('bank')">📚 Bank Soal &amp; Kunci (36)</button>
       </div>
 
@@ -1611,7 +1811,7 @@
             <select id="teacher-filter-class" class="input-field" style="width:auto; min-height:40px; padding:6px 10px;" onchange="renderTeacherRecap()">
               <option value="ALL">Semua Kelas (7A–9D)</option>
             </select>
-            <input type="text" id="teacher-search-name" class="input-field" style="max-width:220px; min-height:40px; padding:6px 10px;" placeholder="Cari nama siswa..." oninput="renderTeacherRecap()" />
+            <input type="text" id="teacher-search-name" class="input-field" style="max-width:220px; min-height:40px; padding:6px 10px;" placeholder="Cari nama / kode siswa..." oninput="renderTeacherRecap()" />
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <button type="button" class="btn btn-blue btn-sm" onclick="loadDemoStudents()">+ Data Contoh</button>
@@ -1626,7 +1826,7 @@
             <thead>
               <tr>
                 <th>No</th>
-                <th>Nama Siswa</th>
+                <th>Nama Siswa &amp; Kode</th>
                 <th>Kelas</th>
                 <th>Nilai (%)</th>
                 <th>Poin</th>
@@ -1641,14 +1841,20 @@
         </div>
       </div>
 
-      <!-- TAB 2: DATA SISWA (EXCEL / COPY-PASTE) -->
+      <!-- TAB 2: DATA SISWA & KODE UNIK OTOMATIS -->
       <div id="teacher-panel-roster" style="display:none;">
+        <!-- Banner peringatan bila ada siswa belum memiliki kode -->
+        <div id="missing-codes-banner" style="display:none; background:var(--orange-100); border:2.5px solid var(--orange-500); border-radius:14px; padding:10px 14px; margin-bottom:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div id="missing-codes-text" style="font-size:0.86rem; font-weight:900; color:var(--orange-700);"></div>
+          <button type="button" class="btn btn-orange btn-sm" onclick="generateMissingCodesForAll()">⚡ Buat Kode Otomatis Sekarang</button>
+        </div>
+
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:14px;">
           <!-- Upload Excel/CSV -->
           <div style="background:var(--blue-50); border:2px solid var(--blue-200); border-radius:16px; padding:14px;">
             <h4 style="font-family:var(--font-display); color:var(--blue-900); margin-bottom:6px;">📁 Upload File Excel / CSV</h4>
             <p style="font-size:0.8rem; font-weight:700; color:var(--slate-600); margin-bottom:10px;">
-              Mendukung file <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, dan <code>.tsv</code>. Format kolom: <strong>Nama | Kelas</strong> (atau <strong>No | Nama | Kelas</strong>).
+              Mendukung <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, <code>.tsv</code>. Format: <strong>Nama | Kelas</strong>, <strong>No | Nama | Kelas</strong>, atau <strong>ID/NISN | Nama | Kelas</strong>. Kode akses unik dibuat <strong>otomatis</strong>!
             </p>
             <input type="file" id="roster-file-input" accept=".xlsx,.xls,.csv,.tsv,.txt" class="input-field" style="padding:8px; margin-bottom:8px;" onchange="handleRosterFileUpload(event)" />
             <button type="button" class="btn btn-outline btn-sm" onclick="downloadRosterTemplate()">⬇️ Unduh Template Excel (.xls)</button>
@@ -1658,16 +1864,16 @@
           <div style="background:var(--gold-50); border:2px solid var(--gold-400); border-radius:16px; padding:14px;">
             <h4 style="font-family:var(--font-display); color:#854d0e; margin-bottom:6px;">📋 Copy-Paste dari Excel / Sheets</h4>
             <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap;">
-              <label style="font-size:0.78rem; font-weight:900; color:var(--slate-700);" for="roster-default-class">Kelas Default (jika tanpa kolom kelas):</label>
+              <label style="font-size:0.78rem; font-weight:900; color:var(--slate-700);" for="roster-default-class">Kelas Default:</label>
               <select id="roster-default-class" class="input-field" style="width:auto; min-height:36px; padding:4px 8px;"></select>
             </div>
             <textarea id="roster-paste-area" class="input-field" style="min-height:92px; font-weight:700; font-size:0.84rem;" placeholder="Contoh:
-1	Ahmad Pratama	7A
-2	Siti Aisyah	7A
+0087123451	Ahmad Pratama	7A
+0087123452	Siti Aisyah	7A
 Budi Santoso, 8B
 Dewi Lestari; 9C"></textarea>
             <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-orange btn-sm" onclick="parsePastedRoster()">🔍 Pratinjau Data</button>
+              <button type="button" class="btn btn-orange btn-sm" onclick="parsePastedRoster()">🔍 Pratinjau &amp; Buat Kode</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('roster-paste-area').value=''">Bersihkan</button>
             </div>
           </div>
@@ -1678,13 +1884,13 @@ Dewi Lestari; 9C"></textarea>
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
             <strong id="roster-preview-title" style="color:var(--green-700);">Pratinjau Data Siap Simpan</strong>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-green btn-sm" onclick="commitRosterPreview()">✅ Simpan ke Cloud</button>
+              <button type="button" class="btn btn-green btn-sm" onclick="commitRosterPreview()">✅ Simpan &amp; Buat Kode ke Cloud</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="cancelRosterPreview()">Batal</button>
             </div>
           </div>
           <div class="table-wrap" style="max-height:220px; overflow-y:auto;">
             <table>
-              <thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Status</th></tr></thead>
+              <thead><tr><th>No</th><th>ID / NISN</th><th>Nama</th><th>Kelas</th><th>Kode Otomatis</th><th>Status</th></tr></thead>
               <tbody id="roster-preview-tbody"></tbody>
             </table>
           </div>
@@ -1693,33 +1899,109 @@ Dewi Lestari; 9C"></textarea>
         <!-- Tambah 1 Siswa Manual -->
         <div style="background:var(--slate-100); border:2px solid var(--slate-300); border-radius:14px; padding:12px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <strong style="font-size:0.84rem; color:var(--blue-900);">+ Tambah 1 Siswa:</strong>
+          <input type="text" id="roster-manual-code" class="input-field" style="flex:0 1 150px; min-height:40px; padding:6px 10px;" placeholder="ID/NISN (opsional)" maxlength="24" />
           <input type="text" id="roster-manual-name" class="input-field" style="flex:1 1 200px; min-height:40px; padding:6px 10px;" placeholder="Nama lengkap siswa" />
           <select id="roster-manual-class" class="input-field" style="width:auto; min-height:40px; padding:6px 10px;"></select>
-          <button type="button" class="btn btn-blue btn-sm" onclick="addSingleRosterStudent()">Tambah</button>
+          <button type="button" class="btn btn-blue btn-sm" onclick="addSingleRosterStudent()">+ Tambah &amp; Buat Kode</button>
         </div>
 
-        <!-- Daftar Roster Tersimpan -->
+        <!-- Daftar Roster & Aksi Link/Kode Massal -->
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <select id="roster-filter-class" class="input-field" style="width:auto; min-height:38px; padding:5px 10px;" onchange="renderRosterTable()">
               <option value="ALL">Semua Kelas (7A–9D)</option>
             </select>
+            <input type="text" id="roster-search-input" class="input-field" style="max-width:190px; min-height:38px; padding:5px 10px;" placeholder="Cari nama/kode..." oninput="renderRosterTable()" />
             <span id="roster-count-label" style="font-size:0.84rem; font-weight:900; color:var(--blue-900);">Total: 0 siswa</span>
           </div>
-          <button type="button" class="btn btn-red btn-sm" onclick="confirmClearRoster()">🗑️ Hapus Daftar Siswa</button>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn btn-gold btn-sm" onclick="generateMissingCodesForAll()">⚡ Lengkapi Kode</button>
+            <button type="button" class="btn btn-green btn-sm" onclick="exportRosterCodesExcel()">📊 Excel Kode &amp; Link</button>
+            <button type="button" class="btn btn-purple btn-sm" onclick="printStudentCards()">🖨️ Cetak Kartu Kode</button>
+            <button type="button" class="btn btn-red btn-sm" onclick="confirmClearRoster()">🗑️ Hapus Semua</button>
+          </div>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Status Main</th><th>Nilai Terbaik</th><th>Aksi</th></tr>
+              <tr>
+                <th>No</th>
+                <th>Nama &amp; ID/NISN</th>
+                <th>Kelas</th>
+                <th>Kode Akses Unik</th>
+                <th>Status Main</th>
+                <th>Nilai</th>
+                <th>Link Khusus &amp; Aksi</th>
+              </tr>
             </thead>
             <tbody id="roster-table-tbody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- TAB 3: BANK SOAL & KUNCI -->
+      <!-- TAB 3: PENGATURAN KUNCI MENU GURU & AKSES LINK SISWA -->
+      <div id="teacher-panel-access" style="display:none;">
+        <div class="switch-card" id="card-lock-teacher">
+          <div>
+            <div style="font-family:var(--font-display); font-size:1.05rem; color:var(--blue-900);">🔒 Kunci Menu Guru untuk Siswa</div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--slate-600); line-height:1.45;">
+              Jika <strong>AKTIF</strong>, siswa <strong>tidak dapat membuka Menu Guru walaupun tombolnya diklik</strong> (modal PIN tidak akan muncul). Hanya guru yang dapat membukanya melalui Link Khusus Guru atau pintasan rahasia di bawah.
+            </div>
+          </div>
+          <label class="toggle-switch danger" title="Kunci atau buka akses tombol Menu Guru untuk siswa">
+            <input type="checkbox" id="toggle-lock-teacher" onchange="onToggleAccessControl()" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="switch-card" id="card-require-code">
+          <div>
+            <div style="font-family:var(--font-display); font-size:1.05rem; color:var(--blue-900);">🎫 Wajibkan Kode &amp; Link Khusus Siswa</div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--slate-600); line-height:1.45;">
+              Jika <strong>AKTIF</strong>, halaman utama <strong>mewajibkan Kode Akses + Nama/ID yang cocok</strong> dengan daftar siswa. Siswa tanpa kode sah atau memakai nama orang lain tidak dapat memulai permainan.
+            </div>
+          </div>
+          <label class="toggle-switch" title="Wajibkan kode akses siswa">
+            <input type="checkbox" id="toggle-require-code" onchange="onToggleAccessControl()" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="switch-card" id="card-confirm-name">
+          <div>
+            <div style="font-family:var(--font-display); font-size:1.05rem; color:var(--blue-900);">🪪 Konfirmasi Nama/ID pada Link Khusus Siswa</div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--slate-600); line-height:1.45;">
+              Jika <strong>AKTIF</strong>, ketika siswa membuka link pribadinya (<code>?siswa=KODE</code>), siswa tetap diminta mengetik <strong>Nama Lengkap atau ID/NISN</strong> yang sesuai dengan pemilik kode agar link tidak bisa dipakai siswa lain jika terbocor.
+            </div>
+          </div>
+          <label class="toggle-switch" title="Minta konfirmasi nama atau ID siswa saat membuka link pribadi">
+            <input type="checkbox" id="toggle-confirm-name" onchange="onToggleAccessControl()" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <!-- Link Khusus Guru (RAHASIA - HANYA MUNCUL DI DASHBOARD GURU) -->
+        <div style="background:linear-gradient(135deg, var(--blue-50), var(--gold-50)); border:2.5px solid var(--gold-400); border-radius:18px; padding:14px; margin-top:14px;">
+          <h4 style="font-family:var(--font-display); color:var(--blue-900); margin-bottom:4px;">🗝️ Akses Khusus Guru (Simpan &amp; Jangan Bagikan ke Siswa)</h4>
+          <p style="font-size:0.8rem; font-weight:700; color:var(--slate-700); margin-bottom:8px;">
+            Gunakan tautan khusus ini untuk membuka Menu Guru kapan saja meskipun tombol guru di perangkat siswa sedang dikunci. Akses tetap dilindungi PIN rahasia Anda.
+          </p>
+          <div class="share-link-row">
+            <input type="text" id="teacher-special-url-input" class="input-field" readonly style="min-height:42px; padding:8px 10px; font-family:ui-monospace,monospace; font-size:0.82rem;" />
+            <button type="button" class="btn btn-blue btn-sm" onclick="copyTeacherSpecialLink()">📋 Salin Link Guru</button>
+          </div>
+          <div style="margin-top:10px; font-size:0.8rem; font-weight:800; color:var(--blue-900); background:rgba(255,255,255,0.85); border:1.5px solid var(--blue-200); border-radius:12px; padding:10px 12px;">
+            <div>💡 <strong>Cara Darurat Membuka PIN Guru saat Menu Dikunci:</strong></div>
+            <ul style="padding-left:18px; margin-top:4px; line-height:1.55; color:var(--slate-700);">
+              <li>Di <strong>Laptop / PC</strong>: tekan kombinasi tombol <strong>Ctrl + Shift + G</strong> (atau Cmd + Shift + G di Mac).</li>
+              <li>Di <strong>HP / Tablet</strong>: ketuk logo koin 🪙 di pojok kiri atas sebanyak <strong>5 kali cepat</strong> dalam 2,5 detik.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: BANK SOAL & KUNCI -->
       <div id="teacher-panel-bank" style="display:none;">
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <select id="bank-filter-level" class="input-field" style="width:auto; min-height:38px; padding:5px 10px;" onchange="renderQuestionBank()">
@@ -1796,7 +2078,7 @@ Dewi Lestari; 9C"></textarea>
   <div id="modal-share" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-panel">
       <div class="modal-head">
-        <h3 class="modal-title">☁️ Status Cloud &amp; Link HP Siswa</h3>
+        <h3 class="modal-title">☁️ Status Cloud &amp; Tautan Permainan</h3>
         <button type="button" class="icon-btn" onclick="closeModal('modal-share')">✖</button>
       </div>
       <div id="share-cloud-status-desc" style="font-size:0.9rem; font-weight:800; color:var(--blue-900); margin-bottom:10px;">
@@ -1815,18 +2097,27 @@ Dewi Lestari; 9C"></textarea>
           <li>Masuk ke menu <strong>Build &rarr; Authentication</strong> &rarr; klik <strong>Get started</strong>.</li>
           <li>Pilih tab <strong>Sign-in method &rarr; Anonymous</strong> &rarr; aktifkan <strong>Enable</strong> &rarr; klik <strong>Save</strong>.</li>
           <li>Pastikan <strong>Build &rarr; Firestore Database</strong> sudah dibuat &amp; <strong>Rules</strong> mengizinkan baca/tulis pada <code>artifacts/...</code> untuk pengguna yang login.</li>
-          <li>Di <strong>Authentication &rarr; Settings &rarr; Authorized domains</strong>, tambahkan domain Vercel Anda.</li>
+          <li>Di <strong>Authentication &rarr; Settings &rarr; Authorized domains</strong>, tambahkan domain Anda.</li>
         </ol>
       </div>
 
-      <div style="font-size:0.85rem; font-weight:900; color:var(--blue-900); margin-bottom:4px;">📲 Tautan untuk Dibagikan ke Siswa (HP Android / iPhone):</div>
+      <div style="font-size:0.85rem; font-weight:900; color:var(--blue-900); margin-bottom:4px;">📲 Tautan Umum Siswa (HP Android / iPhone):</div>
       <div class="share-link-row">
         <input type="text" id="share-url-input" class="input-field" readonly style="min-height:42px; padding:8px 10px;" />
         <button type="button" class="btn btn-orange btn-sm" onclick="copyGameShareLink()">📋 Salin Link</button>
       </div>
-      <p style="font-size:0.78rem; font-weight:700; color:var(--slate-600); margin-bottom:14px;">
-        Kirimkan tautan di atas ke grup WhatsApp kelas (7A–9D). Siswa cukup membuka lewat Chrome/Safari tanpa instal aplikasi, dan nilainya otomatis masuk ke Rekap Guru di cloud!
+      <p style="font-size:0.78rem; font-weight:700; color:var(--slate-600); margin-bottom:10px;">
+        Untuk tautan pribadi per siswa (lengkap dengan ID &amp; kode unik otomatis), buka tab <strong>Data Siswa &amp; Kode</strong> di Menu Guru.
       </p>
+
+      <!-- Hanya tampil apabila guru sudah login -->
+      <div id="share-teacher-link-wrap" style="display:none; background:var(--gold-50); border:2px solid var(--gold-400); border-radius:14px; padding:10px 12px; margin-bottom:12px;">
+        <div style="font-size:0.8rem; font-weight:900; color:#854d0e; margin-bottom:4px;">🗝️ Link Khusus Guru (Rahasia):</div>
+        <div class="share-link-row" style="margin:0;">
+          <input type="text" id="share-teacher-url-input" class="input-field" readonly style="min-height:38px; padding:6px 10px; font-family:ui-monospace,monospace; font-size:0.78rem;" />
+          <button type="button" class="btn btn-blue btn-sm" onclick="copyTeacherSpecialLink()">Salin Link Guru</button>
+        </div>
+      </div>
 
       <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-green btn-sm" id="btn-retry-cloud" style="display:none;" onclick="retryCloudConnect()">↻ Coba Hubungkan Ulang</button>
@@ -1857,7 +2148,7 @@ Dewi Lestari; 9C"></textarea>
     'use strict';
 
     /* ---------------------------------------------------------------------
-       BAGIAN 1: KONSTANTA, UTILITAS, STATE MEMORI & JEMBATAN CLOUD
+       BAGIAN 1: KONSTANTA, UTILITAS, STATE MEMORI, KONTROL AKSES & CLOUD
        --------------------------------------------------------------------- */
     const VALID_CLASSES = [
       '7A', '7B', '7C', '7D',
@@ -1867,6 +2158,8 @@ Dewi Lestari; 9C"></textarea>
     const KKM_SCORE = 70;
     const PIN_MAX_ATTEMPTS = 3;
     const PIN_LOCK_SECONDS = 60;
+    // Karakter aman tanpa O/0/I/1/l agar kode mudah dibaca siswa
+    const ACCESS_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
     // Hash deterministik murni JS agar berjalan konsisten di semua browser (HTTP/HTTPS/iframe)
     function hashPin(pin) {
@@ -1891,10 +2184,47 @@ Dewi Lestari; 9C"></textarea>
       session: null,
       records: [],
       roster: [],
-      pinConfig: { hash: DEFAULT_PIN_HASH, custom: false }
+      pinConfig: { hash: DEFAULT_PIN_HASH, custom: false },
+      accessControl: {
+        teacherMenuLocked: false,
+        requireStudentCode: false,
+        requireNameConfirmOnLink: true,
+        updatedAtMs: 0
+      }
     };
 
+    // Parsing parameter URL untuk menentukan apakah mode Link Khusus Siswa atau Link Khusus Guru
+    function parseUrlAccessState() {
+      let params = new URLSearchParams();
+      try {
+        params = new URLSearchParams(window.location.search || '');
+        if ((!params.get('siswa') && !params.get('kode') && !params.get('id') && !params.get('mode') && !params.get('guru')) && window.location.hash.includes('?')) {
+          params = new URLSearchParams(window.location.hash.split('?')[1]);
+        }
+      } catch (e) {}
+
+      const modeVal = String(params.get('mode') || '').toLowerCase();
+      const guruVal = String(params.get('guru') || '').toLowerCase();
+      const studentCodeParam = String(params.get('siswa') || params.get('kode') || '').trim().toUpperCase();
+      const studentIdParam = String(params.get('id') || '').trim();
+
+      return {
+        isTeacherModeUrl: modeVal === 'guru' || guruVal === '1' || guruVal === 'true',
+        studentLinkCode: studentCodeParam,
+        studentLinkId: studentIdParam,
+        isStudentLinkMode: Boolean(studentCodeParam || studentIdParam),
+        verifiedStudent: null,
+        rosterLoadedOnce: false,
+        waitTimedOut: false
+      };
+    }
+
+    const urlAccessState = parseUrlAccessState();
+    let gateWaitTimer = null;
+    let brandTapTimestamps = [];
+
     window.getMemoryStoreRef = () => memoryStore;
+    window.getUrlAccessStateRef = () => urlAccessState;
 
     // Bridge default (akan digantikan oleh modul Firebase bila tersedia)
     window.cloudBridge = {
@@ -1907,7 +2237,8 @@ Dewi Lestari; 9C"></textarea>
       saveRosterBatch: async () => false,
       deleteRosterItem: async () => false,
       clearRoster: async () => false,
-      savePinConfig: async () => false
+      savePinConfig: async () => false,
+      saveAccessControl: async () => false
     };
 
     let cloudStatus = {
@@ -1937,6 +2268,14 @@ Dewi Lestari; 9C"></textarea>
         .replace(/'/g, '&#39;');
     }
 
+    function normalizeCompareText(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/[.,;:'"`()\-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1963,6 +2302,55 @@ Dewi Lestari; 9C"></textarea>
         return `${prefix}_${crypto.randomUUID()}`;
       }
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+    }
+
+    // Membuat kode akses unik otomatis untuk setiap siswa: format {KELAS}-{4 KARAKTER ACAK}
+    function generateUniqueAccessCode(className, usedSet = null) {
+      const cls = normalizeClassName(className, '7A') || '7A';
+      const existing = usedSet || new Set(memoryStore.roster.map(r => String(r.accessCode || '').toUpperCase()).filter(Boolean));
+      for (let attempt = 0; attempt < 300; attempt++) {
+        let suffix = '';
+        for (let i = 0; i < 4; i++) {
+          suffix += ACCESS_CODE_CHARS[Math.floor(Math.random() * ACCESS_CODE_CHARS.length)];
+        }
+        const candidate = `${cls}-${suffix}`;
+        if (!existing.has(candidate)) {
+          existing.add(candidate);
+          return candidate;
+        }
+      }
+      const fallback = `${cls}-${Date.now().toString(36).slice(-5).toUpperCase()}`;
+      existing.add(fallback);
+      return fallback;
+    }
+
+    // Membangun URL dasar bersih tanpa parameter query siswa/guru
+    function getCleanBaseUrl() {
+      try {
+        const href = String(window.location.href || '');
+        if (/^https?:\/\//i.test(href)) {
+          const u = new URL(href);
+          u.search = '';
+          u.hash = '';
+          return u.toString();
+        }
+        return href.split('?')[0].split('#')[0];
+      } catch (e) {
+        return String(window.location.href || '').split('?')[0].split('#')[0];
+      }
+    }
+
+    function buildStudentLink(stu) {
+      if (!stu) return getCleanBaseUrl();
+      const base = getCleanBaseUrl();
+      const params = new URLSearchParams();
+      if (stu.accessCode) params.set('siswa', stu.accessCode);
+      if (stu.id) params.set('id', stu.id);
+      return `${base}?${params.toString()}`;
+    }
+
+    function buildTeacherLink() {
+      return `${getCleanBaseUrl()}?mode=guru`;
     }
 
     function formatDateTimeId(ms) {
@@ -2633,13 +3021,347 @@ Dewi Lestari; 9C"></textarea>
     ];
 
     /* ---------------------------------------------------------------------
-       BAGIAN 4: STATE SESI PEMAIN, SKOR, BINTANG & KATEGORI
+       BAGIAN 4: KUNCI MENU GURU & VERIFIKASI LINK/KODE KHUSUS SISWA
+       --------------------------------------------------------------------- */
+    // Menentukan apakah tombol Menu Guru harus diblokir dari klik siswa
+    function isTeacherMenuBlockedForStudent() {
+      if (teacherAuthenticated) return false;
+      // Mode link khusus siswa selalu mengunci Menu Guru
+      if (urlAccessState.isStudentLinkMode) return true;
+      // Jika sakelar guru dikunci & bukan tautan khusus guru -> terkunci
+      if (memoryStore.accessControl.teacherMenuLocked && !urlAccessState.isTeacherModeUrl) return true;
+      return false;
+    }
+
+    function updateTeacherLockUi() {
+      const blocked = isTeacherMenuBlockedForStudent();
+      const hudBtn = document.getElementById('hud-teacher-btn');
+      const homeBtn = document.getElementById('home-teacher-btn');
+      const statusBadge = document.getElementById('teacher-lock-pill-status');
+
+      if (hudBtn) {
+        hudBtn.classList.toggle('teacher-locked', blocked);
+        hudBtn.setAttribute('aria-disabled', blocked ? 'true' : 'false');
+        hudBtn.textContent = blocked ? '🔒 Dikunci' : (teacherAuthenticated ? '👨‍🏫 Guru' : '🔒 Guru');
+        hudBtn.title = blocked ? 'Menu Guru dikunci untuk siswa' : 'Menu Khusus Guru';
+      }
+      if (homeBtn) {
+        homeBtn.classList.toggle('teacher-locked', blocked);
+        homeBtn.setAttribute('aria-disabled', blocked ? 'true' : 'false');
+        homeBtn.textContent = blocked ? '🔒 MENU GURU (DIKUNCI)' : '🔐 MENU GURU';
+      }
+      if (statusBadge) {
+        statusBadge.innerHTML = memoryStore.accessControl.teacherMenuLocked
+          ? `<span class="badge badge-red">🔒 Menu Guru Dikunci untuk Siswa</span>`
+          : `<span class="badge badge-green">🔓 Menu Guru Terbuka (Pakai PIN)</span>`;
+      }
+
+      // Sinkronkan sakelar di dalam Tab Kunci & Akses
+      const tLock = document.getElementById('toggle-lock-teacher');
+      const tReq = document.getElementById('toggle-require-code');
+      const tConf = document.getElementById('toggle-confirm-name');
+      if (tLock) tLock.checked = Boolean(memoryStore.accessControl.teacherMenuLocked);
+      if (tReq) tReq.checked = Boolean(memoryStore.accessControl.requireStudentCode);
+      if (tConf) tConf.checked = Boolean(memoryStore.accessControl.requireNameConfirmOnLink);
+
+      const cLock = document.getElementById('card-lock-teacher');
+      const cReq = document.getElementById('card-require-code');
+      const cConf = document.getElementById('card-confirm-name');
+      if (cLock) cLock.classList.toggle('locked-on', Boolean(memoryStore.accessControl.teacherMenuLocked));
+      if (cReq) cReq.classList.toggle('active-green', Boolean(memoryStore.accessControl.requireStudentCode));
+      if (cConf) cConf.classList.toggle('active-green', Boolean(memoryStore.accessControl.requireNameConfirmOnLink));
+    }
+
+    // Mencari siswa di roster berdasarkan kode akses dan/atau ID
+    function findRosterStudentByCodeOrId(codeRaw, idRaw = '') {
+      const code = String(codeRaw || '').trim().toUpperCase();
+      const id = String(idRaw || '').trim();
+      return memoryStore.roster.find(stu => {
+        const stuCode = String(stu.accessCode || '').trim().toUpperCase();
+        const matchCode = code && stuCode === code;
+        const matchId = id && stu.id === id;
+        if (code && id) return matchCode && matchId;
+        if (code) return matchCode;
+        if (id) return matchId;
+        return false;
+      }) || null;
+    }
+
+    // Mengecek kecocokan nama lengkap / ID / NISN siswa terhadap data pemilik kode
+    function doesIdentityMatchStudent(stu, typedInput) {
+      if (!stu) return false;
+      const typedNorm = normalizeCompareText(typedInput);
+      if (!typedNorm) return false;
+      const nameNorm = normalizeCompareText(stu.name);
+      const stuCodeNorm = normalizeCompareText(stu.studentCode || '');
+      const idNorm = normalizeCompareText(stu.id || '');
+      if (typedNorm === nameNorm) return true;
+      if (stuCodeNorm && typedNorm === stuCodeNorm) return true;
+      if (idNorm && typedNorm === idNorm) return true;
+      return false;
+    }
+
+    function isStudentGateRequired() {
+      if (urlAccessState.isStudentLinkMode) return true;
+      if (memoryStore.accessControl.requireStudentCode && !urlAccessState.isTeacherModeUrl && !teacherAuthenticated) return true;
+      return false;
+    }
+
+    function resetSessionForVerifiedStudent(stu) {
+      const existing = memoryStore.session;
+      const isSameStudent = existing && existing.accessCode === stu.accessCode && existing.studentId === stu.id;
+      if (!isSameStudent) {
+        memoryStore.session = {
+          playerName: stu.name,
+          playerClass: normalizeClassName(stu.className, '7A') || '7A',
+          studentId: stu.id,
+          studentCode: stu.studentCode || '',
+          accessCode: stu.accessCode || '',
+          verifiedByCode: true,
+          unlockedZone: 1,
+          savedToRecap: false,
+          currentRunRecordId: null,
+          zones: {}
+        };
+      }
+      updateHud();
+    }
+
+    // Evaluasi status gerbang akses di halaman pembuka setiap kali cloud/URL/roster berubah
+    function evaluateStudentAccessGate() {
+      const banner = document.getElementById('home-gate-banner');
+      const codePanel = document.getElementById('student-code-verify-panel');
+      const stdFields = document.getElementById('standard-login-fields');
+      const verifiedBox = document.getElementById('verified-student-summary');
+      const startBtn = document.getElementById('btn-start-adventure');
+      const codeIn = document.getElementById('student-code-input');
+      const verifyNameIn = document.getElementById('student-verify-name-input');
+      const retryGateBtn = document.getElementById('btn-retry-gate-cloud');
+      const nameIn = document.getElementById('player-name-input');
+      const clsIn = document.getElementById('player-class-input');
+      const verifyMsg = document.getElementById('student-verify-msg');
+
+      if (!banner || !codePanel || !stdFields || !verifiedBox || !startBtn) return;
+
+      // Reset default state
+      updateTeacherLockUi();
+
+      // Mode 1: Pengguna membuka Link Khusus Siswa (?siswa=KODE atau ?id=ID)
+      if (urlAccessState.isStudentLinkMode) {
+        if (codeIn && urlAccessState.studentLinkCode) {
+          codeIn.value = urlAccessState.studentLinkCode;
+          codeIn.readOnly = true;
+        }
+        const matched = findRosterStudentByCodeOrId(urlAccessState.studentLinkCode, urlAccessState.studentLinkId);
+
+        // Jika roster cloud belum selesai dimuat
+        if (!matched && cloudStatus.state === 'connecting' && !urlAccessState.waitTimedOut) {
+          banner.style.display = 'block';
+          banner.className = 'gate-banner pending';
+          banner.innerHTML = `⏳ <strong>Memverifikasi Link Khusus Siswa...</strong><br/>Mohon tunggu sebentar, sedang mencocokkan kode <span class="code-chip">${escapeHtml(urlAccessState.studentLinkCode || urlAccessState.studentLinkId)}</span> dengan daftar siswa di cloud.`;
+          codePanel.style.display = 'none';
+          stdFields.style.display = 'none';
+          verifiedBox.style.display = 'none';
+          startBtn.disabled = true;
+          if (!gateWaitTimer) {
+            gateWaitTimer = setTimeout(() => {
+              urlAccessState.waitTimedOut = true;
+              evaluateStudentAccessGate();
+            }, 6500);
+          }
+          return;
+        }
+
+        if (gateWaitTimer) { clearTimeout(gateWaitTimer); gateWaitTimer = null; }
+
+        // Jika kode/ID tidak ditemukan (tidak valid / dicabut / belum terhubung cloud)
+        if (!matched) {
+          urlAccessState.verifiedStudent = null;
+          banner.style.display = 'block';
+          banner.className = 'gate-banner blocked';
+          if (cloudStatus.state === 'offline') {
+            banner.innerHTML = `⚠️ <strong>Belum Dapat Memverifikasi Tautan Siswa</strong><br/>Koneksi ke daftar siswa di cloud sedang terputus. Tekan tombol "Muat Ulang Data Cloud" di bawah atau pastikan internet aktif.`;
+            if (retryGateBtn) retryGateBtn.style.display = 'inline-flex';
+          } else {
+            banner.innerHTML = `🚫 <strong>Akses Ditolak — Link Tidak Valid / Kode Sudah Diganti</strong><br/>Kode <span class="code-chip">${escapeHtml(urlAccessState.studentLinkCode || urlAccessState.studentLinkId)}</span> tidak ditemukan di daftar siswa Bapak/Ibu Guru. Gunakan link terbaru milikmu sendiri!`;
+            if (retryGateBtn) retryGateBtn.style.display = 'none';
+          }
+          codePanel.style.display = 'block';
+          if (codeIn) codeIn.readOnly = false;
+          stdFields.style.display = 'none';
+          verifiedBox.style.display = 'none';
+          startBtn.disabled = true;
+          return;
+        }
+
+        if (retryGateBtn) retryGateBtn.style.display = 'none';
+
+        // Cek apakah siswa sudah terverifikasi sebelumnya dengan kode & ID yang cocok
+        if (urlAccessState.verifiedStudent &&
+            urlAccessState.verifiedStudent.id === matched.id &&
+            urlAccessState.verifiedStudent.accessCode === matched.accessCode) {
+          showVerifiedStudentOnHome(matched);
+          return;
+        }
+
+        // Bila guru menonaktifkan konfirmasi nama pada link pribadi -> langsung verifikasi otomatis
+        if (!memoryStore.accessControl.requireNameConfirmOnLink) {
+          urlAccessState.verifiedStudent = matched;
+          resetSessionForVerifiedStudent(matched);
+          showVerifiedStudentOnHome(matched);
+          return;
+        }
+
+        // Tampilkan form konfirmasi Nama Lengkap / ID agar link tidak bisa dipakai siswa lain
+        banner.style.display = 'block';
+        banner.className = 'gate-banner info';
+        banner.innerHTML = `🔐 <strong>Link Khusus Siswa Terdeteksi (Kelas ${escapeHtml(matched.className)})</strong><br/>Kode: <span class="code-chip">${escapeHtml(matched.accessCode || '-')}</span><br/>Ketik <strong>Nama Lengkap</strong> (atau <strong>ID/NISN</strong>) milikmu sesuai daftar kelas untuk membuka petualangan!`;
+        codePanel.style.display = 'block';
+        stdFields.style.display = 'none';
+        verifiedBox.style.display = 'none';
+        startBtn.disabled = true;
+        if (verifyMsg) verifyMsg.textContent = '';
+        if (verifyNameIn) verifyNameIn.placeholder = `Ketik nama lengkap / ID siswa kelas ${matched.className}...`;
+        return;
+      }
+
+      // Mode 2: Link Umum + Sakelar Wajib Kode Siswa diaktifkan oleh Guru
+      if (isStudentGateRequired()) {
+        if (urlAccessState.verifiedStudent) {
+          const recheck = findRosterStudentByCodeOrId(urlAccessState.verifiedStudent.accessCode, urlAccessState.verifiedStudent.id);
+          if (recheck) {
+            urlAccessState.verifiedStudent = recheck;
+            showVerifiedStudentOnHome(recheck);
+            return;
+          }
+          urlAccessState.verifiedStudent = null;
+        }
+        banner.style.display = 'block';
+        banner.className = 'gate-banner info';
+        banner.innerHTML = `🎫 <strong>Mode Kode Akses Siswa Aktif</strong><br/>Masukkan <strong>Kode Akses</strong> dan <strong>Nama Lengkap / ID</strong> yang diberikan oleh Bapak/Ibu Guru untuk memulai permainan.`;
+        if (codeIn) codeIn.readOnly = false;
+        codePanel.style.display = 'block';
+        stdFields.style.display = 'none';
+        verifiedBox.style.display = 'none';
+        startBtn.disabled = true;
+        return;
+      }
+
+      // Mode 3: Link Umum bebas (atau Guru)
+      banner.style.display = urlAccessState.isTeacherModeUrl ? 'block' : 'none';
+      if (urlAccessState.isTeacherModeUrl) {
+        banner.className = 'gate-banner pending';
+        banner.innerHTML = `🗝️ <strong>Mode Tautan Khusus Guru Aktif</strong> — Klik tombol <strong>MENU GURU</strong> untuk memasukkan PIN rahasia Anda.`;
+      }
+      codePanel.style.display = 'none';
+      stdFields.style.display = 'block';
+      verifiedBox.style.display = 'none';
+      startBtn.disabled = false;
+      if (nameIn) { nameIn.readOnly = false; nameIn.disabled = false; }
+      if (clsIn) clsIn.disabled = false;
+    }
+
+    function showVerifiedStudentOnHome(stu) {
+      const banner = document.getElementById('home-gate-banner');
+      const codePanel = document.getElementById('student-code-verify-panel');
+      const stdFields = document.getElementById('standard-login-fields');
+      const verifiedBox = document.getElementById('verified-student-summary');
+      const startBtn = document.getElementById('btn-start-adventure');
+      const nameIn = document.getElementById('player-name-input');
+      const clsIn = document.getElementById('player-class-input');
+
+      banner.style.display = 'block';
+      banner.className = 'gate-banner verified';
+      banner.innerHTML = `✅ <strong>Identitas Terverifikasi!</strong> Link ini hanya aktif untuk siswa yang namanya &amp; kodenya cocok di bawah.`;
+
+      codePanel.style.display = 'none';
+      stdFields.style.display = 'block';
+      if (clsIn) { clsIn.value = normalizeClassName(stu.className, '7A'); clsIn.disabled = true; }
+      if (nameIn) { nameIn.value = stu.name; nameIn.readOnly = true; nameIn.disabled = true; }
+      const pickerWrap = document.getElementById('roster-picker-wrap');
+      if (pickerWrap) pickerWrap.style.display = 'none';
+
+      verifiedBox.style.display = 'block';
+      verifiedBox.innerHTML = `👤 <strong>${escapeHtml(stu.name)}</strong> • Kelas <strong>${escapeHtml(stu.className)}</strong> ${stu.studentCode ? `• ID/NISN: <strong>${escapeHtml(stu.studentCode)}</strong>` : ''} • Kode: <span class="code-chip">${escapeHtml(stu.accessCode)}</span>`;
+      startBtn.disabled = false;
+    }
+
+    function verifyStudentAccess() {
+      playSfx('click');
+      const codeIn = document.getElementById('student-code-input');
+      const nameIn = document.getElementById('student-verify-name-input');
+      const msg = document.getElementById('student-verify-msg');
+
+      const typedCode = String(codeIn?.value || '').trim().toUpperCase();
+      const typedIdentity = String(nameIn?.value || '').trim();
+
+      if (!typedCode) {
+        msg.textContent = 'Masukkan kode akses siswa terlebih dahulu.';
+        codeIn?.focus();
+        return;
+      }
+
+      const stu = findRosterStudentByCodeOrId(typedCode, urlAccessState.isStudentLinkMode && typedCode === urlAccessState.studentLinkCode ? urlAccessState.studentLinkId : '');
+      if (!stu) {
+        playSfx('wrong');
+        msg.textContent = 'Kode akses tidak ditemukan! Pastikan kode sesuai yang diberikan guru.';
+        return;
+      }
+
+      // Bila nama perlu dikonfirmasi (atau mode link umum wajib kode)
+      if (!doesIdentityMatchStudent(stu, typedIdentity)) {
+        playSfx('wrong');
+        msg.textContent = 'Nama lengkap / ID tidak cocok dengan pemilik kode tersebut!';
+        nameIn?.focus();
+        return;
+      }
+
+      msg.textContent = '';
+      urlAccessState.verifiedStudent = stu;
+      resetSessionForVerifiedStudent(stu);
+      playSfx('correct');
+      showToast(`Selamat datang, ${stu.name} (${stu.className})!`, 'success');
+      showVerifiedStudentOnHome(stu);
+    }
+
+    // Event enter pada input verifikasi siswa
+    function setupGateKeyboardShortcuts() {
+      const nIn = document.getElementById('student-verify-name-input');
+      const cIn = document.getElementById('student-code-input');
+      [nIn, cIn].forEach(el => {
+        if (el) {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); verifyStudentAccess(); }
+          });
+        }
+      });
+    }
+
+    // Klik pada logo HUD: 1x kembali ke Home; 5x cepat dalam 2,5 detik membuka akses PIN rahasia guru
+    function onHudBrandClick() {
+      const now = Date.now();
+      brandTapTimestamps = brandTapTimestamps.filter(t => now - t < 2500);
+      brandTapTimestamps.push(now);
+      if (brandTapTimestamps.length >= 5) {
+        brandTapTimestamps = [];
+        openTeacherLoginDirect();
+        return;
+      }
+      goHome();
+    }
+
+    /* ---------------------------------------------------------------------
+       BAGIAN 5: STATE SESI PEMAIN, SKOR, BINTANG & KATEGORI
        --------------------------------------------------------------------- */
     function getSession() {
       if (!memoryStore.session) {
         memoryStore.session = {
           playerName: '',
           playerClass: '7A',
+          studentId: '',
+          studentCode: '',
+          accessCode: '',
+          verifiedByCode: false,
           unlockedZone: 1,
           savedToRecap: false,
           currentRunRecordId: null,
@@ -2732,7 +3454,7 @@ Dewi Lestari; 9C"></textarea>
     }
 
     /* ---------------------------------------------------------------------
-       BAGIAN 5: NAVIGASI LAYAR, HALAMAN PEMBUKA & PETA ZONA
+       BAGIAN 6: NAVIGASI LAYAR, HALAMAN PEMBUKA & PETA ZONA
        --------------------------------------------------------------------- */
     function showScreen(id) {
       if (currentQuizTimer) { clearInterval(currentQuizTimer); currentQuizTimer = null; }
@@ -2747,10 +3469,16 @@ Dewi Lestari; 9C"></textarea>
     function goHome() {
       playSfx('click');
       onHomeClassChanged();
+      evaluateStudentAccessGate();
       showScreen('screen-home');
     }
 
     function goMap() {
+      if (isStudentGateRequired() && !urlAccessState.verifiedStudent) {
+        showToast('Verifikasi kode & nama siswa terlebih dahulu!', 'warning');
+        goHome();
+        return;
+      }
       playSfx('click');
       renderMapScreen();
       showScreen('screen-map');
@@ -2770,6 +3498,7 @@ Dewi Lestari; 9C"></textarea>
     }
 
     function onHomeClassChanged() {
+      if (urlAccessState.verifiedStudent || isStudentGateRequired()) return;
       const cls = document.getElementById('player-class-input').value;
       const list = memoryStore.roster
         .filter(r => normalizeClassName(r.className) === cls)
@@ -2800,6 +3529,28 @@ Dewi Lestari; 9C"></textarea>
     function startAdventure() {
       ensureAudioCtx();
       playSfx('click');
+
+      // Validasi ketat bila mode link khusus siswa atau wajib kode aktif
+      if (isStudentGateRequired()) {
+        if (!urlAccessState.verifiedStudent) {
+          showToast('Verifikasi Kode Akses & Nama Lengkapmu terlebih dahulu!', 'warning');
+          evaluateStudentAccessGate();
+          return;
+        }
+        const verified = findRosterStudentByCodeOrId(urlAccessState.verifiedStudent.accessCode, urlAccessState.verifiedStudent.id);
+        if (!verified) {
+          urlAccessState.verifiedStudent = null;
+          showToast('Kode siswa sudah tidak valid atau diubah guru!', 'error');
+          evaluateStudentAccessGate();
+          return;
+        }
+        resetSessionForVerifiedStudent(verified);
+        persistSession();
+        showToast(`Selamat berpetualang, ${verified.name} (${verified.className})!`, 'success', 2200);
+        goMap();
+        return;
+      }
+
       const nameInput = document.getElementById('player-name-input');
       const classInput = document.getElementById('player-class-input');
       const rawName = (nameInput.value || '').trim();
@@ -2816,6 +3567,10 @@ Dewi Lestari; 9C"></textarea>
         memoryStore.session = {
           playerName: rawName,
           playerClass: cls,
+          studentId: '',
+          studentCode: '',
+          accessCode: '',
+          verifiedByCode: false,
           unlockedZone: 1,
           savedToRecap: false,
           currentRunRecordId: null,
@@ -2834,7 +3589,7 @@ Dewi Lestari; 9C"></textarea>
       const s = getSession();
       const sum = getPlayerSummary();
       document.getElementById('map-player-greeting').textContent =
-        `Hai ${s.playerName || 'Penjelajah'} (Kelas ${s.playerClass})! Selesaikan tiap zona untuk membuka wilayah berikutnya.`;
+        `Hai ${s.playerName || 'Penjelajah'} (Kelas ${s.playerClass})${s.accessCode ? ` • Kode: ${s.accessCode}` : ''}! Selesaikan tiap zona untuk membuka wilayah berikutnya.`;
       document.getElementById('map-progress-label').textContent =
         `Progres Perjalanan: ${sum.completedCount} / 6 Zona Selesai`;
       document.getElementById('map-rank-label').textContent =
@@ -2880,9 +3635,13 @@ Dewi Lestari; 9C"></textarea>
     }
 
     /* ---------------------------------------------------------------------
-       BAGIAN 6: MATERI & 6 MODEL PERMAINAN INTERAKTIF
+       BAGIAN 7: MATERI & 6 MODEL PERMAINAN INTERAKTIF
        --------------------------------------------------------------------- */
     function openZone(zoneId) {
+      if (isStudentGateRequired() && !urlAccessState.verifiedStudent) {
+        goHome();
+        return;
+      }
       playSfx('click');
       currentZoneId = zoneId;
       const z = ZONES.find(item => item.id === zoneId);
@@ -2978,7 +3737,7 @@ Dewi Lestari; 9C"></textarea>
       launchConfetti(85);
       persistSession();
 
-      // Jika seluruh 6 zona selesai (atau misi final tuntas), otomatis simpan/perbarui nilai ke Cloud
+      // Jika seluruh 6 zona selesai, otomatis simpan/perbarui nilai ke Cloud
       const sum = getPlayerSummary();
       if (sum.completedCount >= 6) {
         saveRunToCloudRecap();
@@ -3159,7 +3918,6 @@ Dewi Lestari; 9C"></textarea>
       const run = activeZoneRun;
       if (!run.orderItems) {
         let items = shuffleArray(CHRONOLOGY_ITEMS);
-        // Pastikan urutan awal tidak langsung sudah benar
         if (items.every((it, idx) => it.correctOrder === idx + 1)) {
           [items[0], items[4]] = [items[4], items[0]];
         }
@@ -3518,7 +4276,7 @@ Dewi Lestari; 9C"></textarea>
     }
 
     /* ---------------------------------------------------------------------
-       BAGIAN 7: HASIL AKHIR, PEMBAHASAN, SERTIFIKAT & SIMPAN KE CLOUD
+       BAGIAN 8: HASIL AKHIR, PEMBAHASAN, SERTIFIKAT & SIMPAN KE CLOUD
        --------------------------------------------------------------------- */
     async function saveRunToCloudRecap() {
       const s = getSession();
@@ -3533,6 +4291,10 @@ Dewi Lestari; 9C"></textarea>
         id: recId,
         studentName: s.playerName,
         className: normalizeClassName(s.playerClass, '7A') || '7A',
+        studentId: s.studentId || '',
+        studentCode: s.studentCode || '',
+        accessCode: s.accessCode || '',
+        verifiedByCode: Boolean(s.verifiedByCode),
         score: sum.totalScore,
         correct: sum.totalCorrect,
         wrong: sum.totalWrong,
@@ -3567,7 +4329,8 @@ Dewi Lestari; 9C"></textarea>
       document.getElementById('result-medal-svg').innerHTML = getMedalSvg(sum.pct);
       document.getElementById('result-predicate').textContent = pred.label;
       document.getElementById('result-title-rank').textContent = getLevelTitle(sum.completedCount);
-      document.getElementById('result-player-identity').textContent = `${s.playerName || 'Pemain'} — Kelas ${s.playerClass}`;
+      document.getElementById('result-player-identity').textContent =
+        `${s.playerName || 'Pemain'} — Kelas ${s.playerClass}${s.accessCode ? ` • Kode: ${s.accessCode}` : ''}`;
 
       document.getElementById('result-stats-grid').innerHTML = `
         <div class="stat-tile"><div class="num">${sum.pct}%</div><div class="lbl">Persentase</div></div>
@@ -3603,6 +4366,10 @@ Dewi Lestari; 9C"></textarea>
         memoryStore.session = {
           playerName: s.playerName,
           playerClass: s.playerClass,
+          studentId: s.studentId || '',
+          studentCode: s.studentCode || '',
+          accessCode: s.accessCode || '',
+          verifiedByCode: Boolean(s.verifiedByCode),
           unlockedZone: 1,
           savedToRecap: false,
           currentRunRecordId: null,
@@ -3639,21 +4406,40 @@ Dewi Lestari; 9C"></textarea>
 
     function printCertificate() {
       playSfx('click');
-      document.body.classList.remove('print-mode-report');
+      document.body.classList.remove('print-mode-report', 'print-mode-cards');
       document.body.classList.add('print-mode-cert');
       window.print();
       setTimeout(() => document.body.classList.remove('print-mode-cert'), 500);
     }
 
     /* ---------------------------------------------------------------------
-       BAGIAN 8: KEAMANAN PIN & MENU GURU
+       BAGIAN 9: KEAMANAN PIN, KUNCI MENU GURU & DASHBOARD GURU
        --------------------------------------------------------------------- */
     function updatePinDots() {
       const dots = document.querySelectorAll('#pin-dots .pin-dot');
       dots.forEach((d, idx) => d.classList.toggle('filled', idx < pinBuffer.length));
     }
 
+    // Dipanggil oleh klik tombol Menu Guru biasa (diblokir untuk siswa saat terkunci!)
     function openTeacherLogin() {
+      if (isTeacherMenuBlockedForStudent()) {
+        playSfx('wrong');
+        ['hud-teacher-btn', 'home-teacher-btn'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.remove('shake-lock');
+            void el.offsetWidth;
+            el.classList.add('shake-lock');
+          }
+        });
+        showToast('🔒 Menu Guru sedang dikunci. Hanya Bapak/Ibu Guru yang dapat membukanya.', 'warning', 2800);
+        return;
+      }
+      openTeacherLoginDirect();
+    }
+
+    // Dipanggil hanya oleh jalur akses sah guru (link khusus guru / Ctrl+Shift+G / 5x klik logo)
+    function openTeacherLoginDirect() {
       playSfx('click');
       if (teacherAuthenticated) {
         openTeacherDashboard();
@@ -3705,7 +4491,6 @@ Dewi Lestari; 9C"></textarea>
       pinBuffer += digit;
       updatePinDots();
       if (pinBuffer.length === 4) {
-        // Izinkan guru menekan Masuk manual untuk PIN 5-6 angka, atau cek otomatis jika 4 angka cocok
         if (hashPin(pinBuffer) === memoryStore.pinConfig.hash) {
           submitTeacherPin();
         }
@@ -3739,6 +4524,7 @@ Dewi Lestari; 9C"></textarea>
         updatePinDots();
         closeModal('modal-pin');
         playSfx('correct');
+        updateTeacherLockUi();
         openTeacherDashboard();
       } else {
         playSfx('wrong');
@@ -3754,28 +4540,65 @@ Dewi Lestari; 9C"></textarea>
       }
     }
 
-    function logoutTeacher() {
+    // Mengunci menu guru secara global di cloud dan keluar dari dashboard
+    async function lockAndLogoutTeacher() {
+      memoryStore.accessControl.teacherMenuLocked = true;
+      memoryStore.accessControl.updatedAtMs = Date.now();
+      const synced = await window.cloudBridge.saveAccessControl(memoryStore.accessControl);
       teacherAuthenticated = false;
       closeModal('modal-teacher');
-      showToast('Menu Guru dikunci kembali.', 'info');
+      updateTeacherLockUi();
+      evaluateStudentAccessGate();
+      showToast(
+        synced
+          ? '🔒 Menu Guru dikunci di semua perangkat! Siswa tidak dapat membukanya.'
+          : '🔒 Menu Guru dikunci di perangkat ini. Gunakan akses khusus guru untuk membuka kembali.',
+        'info',
+        3600
+      );
     }
 
     function openTeacherDashboard() {
       if (!teacherAuthenticated) { openTeacherLogin(); return; }
       updateCloudUi();
+      updateTeacherLockUi();
+      const tUrlIn = document.getElementById('teacher-special-url-input');
+      if (tUrlIn) tUrlIn.value = buildTeacherLink();
       switchTeacherTab('rekap');
       openModal('modal-teacher');
     }
 
     function switchTeacherTab(tab) {
       if (!teacherAuthenticated) { openTeacherLogin(); return; }
-      ['rekap', 'roster', 'bank'].forEach(t => {
+      ['rekap', 'roster', 'access', 'bank'].forEach(t => {
         document.getElementById(`ttab-${t}`).classList.toggle('active', t === tab);
         document.getElementById(`teacher-panel-${t}`).style.display = t === tab ? 'block' : 'none';
       });
       if (tab === 'rekap') renderTeacherRecap();
       else if (tab === 'roster') renderRosterTable();
-      else if (tab === 'bank') renderQuestionBank();
+      else if (tab === 'access') {
+        updateTeacherLockUi();
+        const tUrlIn = document.getElementById('teacher-special-url-input');
+        if (tUrlIn) tUrlIn.value = buildTeacherLink();
+      } else if (tab === 'bank') renderQuestionBank();
+    }
+
+    async function onToggleAccessControl() {
+      if (!teacherAuthenticated) return;
+      memoryStore.accessControl.teacherMenuLocked = Boolean(document.getElementById('toggle-lock-teacher')?.checked);
+      memoryStore.accessControl.requireStudentCode = Boolean(document.getElementById('toggle-require-code')?.checked);
+      memoryStore.accessControl.requireNameConfirmOnLink = Boolean(document.getElementById('toggle-confirm-name')?.checked);
+      memoryStore.accessControl.updatedAtMs = Date.now();
+      updateTeacherLockUi();
+      evaluateStudentAccessGate();
+      const ok = await window.cloudBridge.saveAccessControl(memoryStore.accessControl);
+      showToast(ok ? 'Pengaturan kunci & akses tersimpan ke Cloud!' : 'Pengaturan aktif di sesi ini (hubungkan Cloud untuk sinkron ke HP siswa).', ok ? 'success' : 'warning', 2500);
+    }
+
+    function copyTeacherSpecialLink() {
+      const link = buildTeacherLink();
+      const ok = copyTextSafe(link);
+      showToast(ok ? 'Link khusus guru disalin! Simpan untuk Anda sendiri.' : 'Gagal menyalin otomatis, silakan salin manual dari kotak tautan.', ok ? 'success' : 'warning');
     }
 
     function renderTeacherRecap() {
@@ -3785,7 +4608,8 @@ Dewi Lestari; 9C"></textarea>
 
       const filtered = memoryStore.records.filter(r => {
         const matchCls = clsFilter === 'ALL' || normalizeClassName(r.className) === clsFilter;
-        const matchName = !q || String(r.studentName || '').toLowerCase().includes(q);
+        const hay = `${r.studentName || ''} ${r.accessCode || ''} ${r.studentCode || ''}`.toLowerCase();
+        const matchName = !q || hay.includes(q);
         return matchCls && matchName;
       });
 
@@ -3804,17 +4628,20 @@ Dewi Lestari; 9C"></textarea>
 
       const tbody = document.getElementById('teacher-recap-tbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:18px; color:var(--slate-500); font-weight:800;">Belum ada data nilai siswa. Bagikan link game ke HP siswa atau klik "+ Data Contoh".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:18px; color:var(--slate-500); font-weight:800;">Belum ada data nilai siswa. Bagikan link khusus siswa atau klik "+ Data Contoh".</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((r, i) => {
         const pct = Number(r.percentage || 0);
         const tuntas = pct >= KKM_SCORE;
+        const metaCode = r.accessCode
+          ? `<div style="margin-top:3px;"><span class="code-chip" style="font-size:0.68rem; padding:2px 6px;">${escapeHtml(r.accessCode)}</span>${r.verifiedByCode ? ' <span class="badge badge-green" style="font-size:0.65rem;">✓ Link Sah</span>' : ''}</div>`
+          : '';
         return `
           <tr>
             <td>${i + 1}</td>
-            <td><strong>${escapeHtml(r.studentName)}</strong></td>
+            <td><strong>${escapeHtml(r.studentName)}</strong>${metaCode}</td>
             <td><span class="badge badge-blue">${escapeHtml(normalizeClassName(r.className, '7A'))}</span></td>
             <td><strong>${pct}%</strong></td>
             <td>${Number(r.score || 0)}</td>
@@ -3822,8 +4649,8 @@ Dewi Lestari; 9C"></textarea>
             <td><span class="badge ${tuntas ? 'badge-green' : 'badge-red'}">${tuntas ? 'Tuntas' : 'Belum Tuntas'} • Lv.${r.highestLevel || 1}</span></td>
             <td style="font-size:0.75rem; white-space:nowrap;">${escapeHtml(formatDateTimeId(r.createdAtMs))}</td>
             <td style="white-space:nowrap;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="viewStudentDetail('${escapeHtml(r.id)}')">Detail</button>
-              <button type="button" class="btn btn-red btn-sm" onclick="deleteOneRecord('${escapeHtml(r.id)}')">Hapus</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="viewStudentDetail('${escapeHtml(r.id)}')">Detail</button>
+              <button type="button" class="btn btn-red btn-xs" onclick="deleteOneRecord('${escapeHtml(r.id)}')">Hapus</button>
             </td>
           </tr>
         `;
@@ -3832,32 +4659,34 @@ Dewi Lestari; 9C"></textarea>
 
     function viewStudentDetail(recId) {
       if (!teacherAuthenticated) return;
-      const r = memoryStore.records.find(x => x.id === recId);
+      const r = memoryStore.records.find(item => item.id === recId);
       if (!r) return;
       document.getElementById('detail-student-title').textContent = `📊 ${r.studentName} (${normalizeClassName(r.className, '7A')})`;
-      const zones = r.zones || {};
-      const rows = ZONES.map(z => {
-        const zs = zones[String(z.id)] || zones[z.id];
-        if (!zs) return `<tr><td>Zona ${z.id}: ${escapeHtml(z.name)}</td><td colspan="4">Belum dikerjakan</td></tr>`;
+      const zRows = ZONES.map(z => {
+        const zs = r.zones ? (r.zones[String(z.id)] || r.zones[z.id]) : null;
+        if (!zs || !zs.completed) {
+          return `<tr><td>Zona ${z.id} (${escapeHtml(z.name)})</td><td>-</td><td>-</td><td>-</td></tr>`;
+        }
         return `<tr>
           <td><strong>Zona ${z.id}: ${escapeHtml(z.name)}</strong></td>
           <td>${zs.correct} / ${zs.wrong}</td>
-          <td>${zs.score}${zs.bonus ? ` (+${zs.bonus})` : ''}</td>
-          <td>${'⭐'.repeat(zs.stars || 1)}</td>
-          <td>${zs.pct ?? 0}%</td>
+          <td>${Number(zs.score || 0) + Number(zs.bonus || 0)}</td>
+          <td>${'⭐'.repeat(Number(zs.stars || 0))}</td>
         </tr>`;
       }).join('');
 
       document.getElementById('detail-student-body').innerHTML = `
-        <div class="result-stats-grid" style="margin-top:0;">
-          <div class="stat-tile"><div class="num">${r.percentage}%</div><div class="lbl">${escapeHtml(r.predicate || '')}</div></div>
-          <div class="stat-tile"><div class="num">${r.score}</div><div class="lbl">Total Poin</div></div>
-          <div class="stat-tile"><div class="num">⭐ ${r.stars || 0}/18</div><div class="lbl">Bintang</div></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <span class="badge badge-blue">Nilai: ${Number(r.percentage || 0)}%</span>
+          <span class="badge badge-gold">Total Poin: ${Number(r.score || 0)}</span>
+          <span class="badge badge-green">Gelar: ${escapeHtml(r.rankTitle || '-')}</span>
+          ${r.accessCode ? `<span class="code-chip">Kode: ${escapeHtml(r.accessCode)}</span>` : ''}
+          ${r.studentCode ? `<span class="badge badge-purple">ID/NISN: ${escapeHtml(r.studentCode)}</span>` : ''}
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Zona</th><th>Benar/Salah</th><th>Poin</th><th>Bintang</th><th>Akurasi</th></tr></thead>
-            <tbody>${rows}</tbody>
+            <thead><tr><th>Zona</th><th>Benar / Salah</th><th>Skor</th><th>Bintang</th></tr></thead>
+            <tbody>${zRows}</tbody>
           </table>
         </div>
       `;
@@ -3866,186 +4695,448 @@ Dewi Lestari; 9C"></textarea>
 
     function deleteOneRecord(recId) {
       if (!teacherAuthenticated) return;
-      openConfirm('Hapus Nilai Siswa?', 'Data nilai ini akan dihapus secara permanen dari rekap.', async () => {
-        memoryStore.records = memoryStore.records.filter(r => r.id !== recId);
+      const r = memoryStore.records.find(item => item.id === recId);
+      openConfirm('Hapus Nilai Siswa?', `Hapus data nilai milik "${r ? r.studentName : 'siswa'}"?`, async () => {
+        memoryStore.records = memoryStore.records.filter(item => item.id !== recId);
         await window.cloudBridge.deleteRecord(recId);
         renderTeacherRecap();
-        showToast('Data nilai dihapus.', 'success');
+        showToast('Data nilai dihapus.', 'info');
       });
     }
 
     function confirmClearAllData() {
       if (!teacherAuthenticated) return;
-      openConfirm('Hapus Semua Rekap Nilai?', 'Seluruh data hasil permainan siswa di rekap cloud akan dihapus permanen!', async () => {
-        const ids = memoryStore.records.map(r => r.id);
+      openConfirm('Hapus Semua Rekap Nilai?', 'Seluruh data nilai siswa di cloud akan dihapus permanen.', async () => {
         memoryStore.records = [];
-        await window.cloudBridge.clearRecords(ids);
+        await window.cloudBridge.clearRecords();
         renderTeacherRecap();
-        showToast('Seluruh data rekap nilai telah dihapus.', 'success');
+        showToast('Seluruh rekap nilai berhasil dikosongkan.', 'info');
       });
     }
 
     async function loadDemoStudents() {
       if (!teacherAuthenticated) return;
-      const now = Date.now();
       const samples = [
-        { name: 'Ahmad Pratama', cls: '7A', pct: 94, correct: 34, wrong: 2, score: 420, stars: 17 },
-        { name: 'Siti Aisyah', cls: '7B', pct: 86, correct: 31, wrong: 5, score: 370, stars: 15 },
-        { name: 'Budi Santoso', cls: '8A', pct: 75, correct: 27, wrong: 9, score: 310, stars: 13 },
-        { name: 'Dewi Lestari', cls: '8C', pct: 64, correct: 23, wrong: 13, score: 250, stars: 10 },
-        { name: 'Rizal Hakim', cls: '9D', pct: 97, correct: 35, wrong: 1, score: 450, stars: 18 }
+        { name: 'Ahmad Pratama', cls: '7A', pct: 95, score: 420, c: 34, w: 2, lv: 6, stars: 17 },
+        { name: 'Siti Aisyah', cls: '7B', pct: 86, score: 380, c: 31, w: 5, lv: 6, stars: 15 },
+        { name: 'Budi Santoso', cls: '8C', pct: 75, score: 320, c: 27, w: 9, lv: 6, stars: 12 },
+        { name: 'Nadia Putri', cls: '9A', pct: 64, score: 260, c: 23, w: 13, lv: 6, stars: 9 }
       ];
-      for (let i = 0; i < samples.length; i++) {
-        const sp = samples[i];
+      for (const sp of samples) {
+        const id = generateId('demo');
+        const accessCode = generateUniqueAccessCode(sp.cls);
         const rec = {
-          id: generateId('demo'),
+          id,
           studentName: sp.name,
           className: sp.cls,
+          accessCode,
+          verifiedByCode: true,
           score: sp.score,
-          correct: sp.correct,
-          wrong: sp.wrong,
+          correct: sp.c,
+          wrong: sp.w,
           percentage: sp.pct,
           stars: sp.stars,
-          highestLevel: 6,
+          highestLevel: sp.lv,
           rankTitle: 'Profesor Sejarah Uang',
           predicate: getPredicate(sp.pct).label,
           zones: {},
-          createdAtMs: now - i * 600000
+          createdAtMs: Date.now()
         };
         memoryStore.records.unshift(rec);
         await window.cloudBridge.saveRecord(rec);
       }
       renderTeacherRecap();
-      showToast('5 data contoh siswa (7A–9D) ditambahkan!', 'success');
-    }
-
-    function openChangePinModal() {
-      if (!teacherAuthenticated) return;
-      document.getElementById('pin-old-input').value = '';
-      document.getElementById('pin-new-input').value = '';
-      document.getElementById('pin-confirm-input').value = '';
-      document.getElementById('change-pin-msg').textContent = '';
-      openModal('modal-change-pin');
-    }
-
-    async function saveNewPin() {
-      if (!teacherAuthenticated) return;
-      const oldP = document.getElementById('pin-old-input').value.trim();
-      const newP = document.getElementById('pin-new-input').value.trim();
-      const confP = document.getElementById('pin-confirm-input').value.trim();
-      const msg = document.getElementById('change-pin-msg');
-
-      if (hashPin(oldP) !== memoryStore.pinConfig.hash) {
-        msg.textContent = 'PIN saat ini salah!';
-        return;
-      }
-      if (!/^\d{4,6}$/.test(newP)) {
-        msg.textContent = 'PIN baru harus 4 sampai 6 angka!';
-        return;
-      }
-      if (newP !== confP) {
-        msg.textContent = 'Konfirmasi PIN baru tidak sama!';
-        return;
-      }
-      const nextConfig = { hash: hashPin(newP), custom: true };
-      memoryStore.pinConfig = nextConfig;
-      await window.cloudBridge.savePinConfig(nextConfig);
-      closeModal('modal-change-pin');
-      showToast('PIN Guru berhasil diperbarui & disinkronkan!', 'success');
-    }
-
-    function renderQuestionBank() {
-      if (!teacherAuthenticated) return;
-      const lvl = document.getElementById('bank-filter-level').value;
-      const zn = document.getElementById('bank-filter-zone').value;
-      const list = QUESTION_BANK.filter(q => (lvl === 'ALL' || q.level === lvl) && (zn === 'ALL' || String(q.zone) === zn));
-      const box = document.getElementById('teacher-bank-list');
-      box.innerHTML = list.map(q => `
-        <div style="border:2px solid var(--blue-200); border-radius:14px; padding:12px; background:var(--blue-50);">
-          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
-            <span class="badge badge-blue">No. ${q.id} • Zona ${q.zone}</span>
-            <span class="badge ${q.level === 'HOTS' ? 'badge-purple' : q.level === 'MOTS' ? 'badge-orange' : 'badge-green'}">${q.level}</span>
-            <span class="badge badge-gold">${escapeHtml(q.type)}</span>
-          </div>
-          <div style="font-weight:900; color:var(--blue-900); font-size:0.9rem; margin-bottom:4px;">${escapeHtml(q.q)}</div>
-          <div style="font-size:0.83rem; font-weight:800; color:var(--green-700);">✅ Kunci: ${escapeHtml(q.opts[q.a])}</div>
-          <div style="font-size:0.8rem; font-weight:700; color:var(--slate-600); margin-top:2px;">💡 Pembahasan: ${escapeHtml(q.exp)}</div>
-        </div>
-      `).join('');
+      showToast('4 data contoh siswa berhasil ditambahkan.', 'success');
     }
 
     /* ---------------------------------------------------------------------
-       BAGIAN 9: IMPORT DATA SISWA (EXCEL / PASTE) & EKSPOR EXCEL / PDF
+       BAGIAN 10: IMPOR DATA SISWA (EXCEL / CSV / PASTE) & KODE OTOMATIS
        --------------------------------------------------------------------- */
-    function parseDelimitedText(text, defaultClass) {
-      const lines = String(text || '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-      for (const line of lines) {
-        const delim = line.includes('\t') ? '\t' : line.includes(';') ? ';' : ',';
-        const cols = line.split(delim).map(c => c.replace(/^"|"$/g, '').trim()).filter(c => c !== '');
-        if (cols.length === 0) continue;
-        // Lewati baris header umum
-        const joinedLow = cols.join(' ').toLowerCase();
-        if (/(nama\s*siswa|nama\s*lengkap|^no\b|^nama\b.*\bkelas\b|nisn)/.test(joinedLow) && !VALID_CLASSES.includes(normalizeClassName(cols[cols.length - 1]))) {
-          continue;
-        }
-        let name = '';
-        let cls = defaultClass || '7A';
+    function renderRosterTable() {
+      if (!teacherAuthenticated) return;
+      const clsFilter = document.getElementById('roster-filter-class').value;
+      const q = (document.getElementById('roster-search-input')?.value || '').toLowerCase().trim();
 
-        if (cols.length === 1) {
-          name = cols[0];
+      // Cek apakah ada siswa tanpa kode akses unik
+      const missingCount = memoryStore.roster.filter(r => !String(r.accessCode || '').trim()).length;
+      const missBanner = document.getElementById('missing-codes-banner');
+      const missText = document.getElementById('missing-codes-text');
+      if (missBanner && missText) {
+        if (missingCount > 0) {
+          missBanner.style.display = 'flex';
+          missText.textContent = `⚠️ Terdapat ${missingCount} siswa yang belum memiliki kode akses unik otomatis.`;
         } else {
-          const maybeCls = normalizeClassName(cols[cols.length - 1]);
-          if (maybeCls) {
-            cls = maybeCls;
-            // Cari kolom teks yang bukan angka murni (mengabaikan No/NISN)
-            const candidates = cols.slice(0, -1).filter(c => !/^\d+$/.test(c));
-            name = candidates[0] || cols[0];
-          } else {
-            const candidates = cols.filter(c => !/^\d+$/.test(c));
-            name = candidates[0] || cols[0];
+          missBanner.style.display = 'none';
+        }
+      }
+
+      const list = memoryStore.roster
+        .filter(r => {
+          const okCls = clsFilter === 'ALL' || normalizeClassName(r.className) === clsFilter;
+          const hay = `${r.name || ''} ${r.studentCode || ''} ${r.accessCode || ''} ${r.id || ''}`.toLowerCase();
+          return okCls && (!q || hay.includes(q));
+        })
+        .sort((a, b) => (a.className || '').localeCompare(b.className || '') || (a.name || '').localeCompare(b.name || '', 'id'));
+
+      document.getElementById('roster-count-label').textContent = `Total: ${list.length} siswa`;
+      const tbody = document.getElementById('roster-table-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:16px; color:var(--slate-500); font-weight:800;">Belum ada data siswa. Impor Excel/Copy-Paste atau tambah manual — kode akses akan dibuat otomatis!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((stu, i) => {
+        const cls = normalizeClassName(stu.className, '7A');
+        const matches = memoryStore.records.filter(rec => {
+          if (rec.accessCode && stu.accessCode && rec.accessCode === stu.accessCode) return true;
+          if (rec.studentId && rec.studentId === stu.id) return true;
+          return rec.studentName.trim().toLowerCase() === stu.name.trim().toLowerCase() && normalizeClassName(rec.className) === cls;
+        });
+        const best = matches.length > 0 ? Math.max(...matches.map(m => Number(m.percentage || 0))) : null;
+        const hasCode = Boolean(stu.accessCode);
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>
+              <strong>${escapeHtml(stu.name)}</strong>
+              ${stu.studentCode ? `<div style="font-size:0.72rem; color:var(--slate-600); font-weight:800;">ID/NISN: ${escapeHtml(stu.studentCode)}</div>` : ''}
+            </td>
+            <td><span class="badge badge-blue">${escapeHtml(cls)}</span></td>
+            <td>
+              ${hasCode
+                ? `<span class="code-chip">${escapeHtml(stu.accessCode)}</span>`
+                : `<span class="badge badge-orange">Belum Ada</span>`}
+            </td>
+            <td>${best !== null ? `<span class="badge badge-green">Sudah Main</span>` : `<span class="badge badge-orange">Belum Main</span>`}</td>
+            <td><strong>${best !== null ? best + '%' : '-'}</strong></td>
+            <td style="white-space:nowrap;">
+              ${hasCode ? `<button type="button" class="btn btn-blue btn-xs" onclick="copyStudentLinkById('${escapeHtml(stu.id)}')" title="Salin Link Khusus Siswa">📋 Link</button>` : ''}
+              ${hasCode ? `<button type="button" class="btn btn-green btn-xs" onclick="shareStudentLinkWhatsApp('${escapeHtml(stu.id)}')" title="Kirim lewat WhatsApp">💬 WA</button>` : ''}
+              <button type="button" class="btn btn-gold btn-xs" onclick="regenerateOneStudentCode('${escapeHtml(stu.id)}')" title="Buat Kode Baru">🔄 Kode</button>
+              <button type="button" class="btn btn-red btn-xs" onclick="deleteOneRoster('${escapeHtml(stu.id)}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function copyStudentLinkById(stuId) {
+      const stu = memoryStore.roster.find(r => r.id === stuId);
+      if (!stu || !stu.accessCode) return;
+      const link = buildStudentLink(stu);
+      const ok = copyTextSafe(link);
+      showToast(ok ? `Link khusus ${stu.name} (${stu.accessCode}) disalin!` : 'Gagal menyalin otomatis.', ok ? 'success' : 'warning', 2500);
+    }
+
+    function shareStudentLinkWhatsApp(stuId) {
+      const stu = memoryStore.roster.find(r => r.id === stuId);
+      if (!stu || !stu.accessCode) return;
+      const link = buildStudentLink(stu);
+      const msg = [
+        `Halo *${stu.name}* (Kelas *${stu.className}*),`,
+        `Berikut tautan & kode akses pribadimu untuk bermain *Petualangan Sejarah Uang — SMP Negeri 3 Besuki*:`,
+        ``,
+        `🎫 *Kode Akses:* ${stu.accessCode}`,
+        stu.studentCode ? `🪪 *ID/NISN:* ${stu.studentCode}` : '',
+        `🔗 *Link Khusus:* ${link}`,
+        ``,
+        `⚠️ *Penting:* Link ini hanya bisa dibuka menggunakan namamu/ID milikmu sendiri. Jangan bagikan ke teman ya!`
+      ].filter(Boolean).join('\n');
+      copyTextSafe(msg);
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      try {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } catch (e) {}
+      showToast(`Pesan WhatsApp & link ${stu.name} disalin/dibuka!`, 'success', 2600);
+    }
+
+    async function regenerateOneStudentCode(stuId) {
+      if (!teacherAuthenticated) return;
+      const stu = memoryStore.roster.find(r => r.id === stuId);
+      if (!stu) return;
+      const hasOld = Boolean(stu.accessCode);
+      const doRegen = async () => {
+        const newCode = generateUniqueAccessCode(stu.className);
+        stu.accessCode = newCode;
+        stu.codeUpdatedAtMs = Date.now();
+        await window.cloudBridge.saveRosterBatch([stu]);
+        renderRosterTable();
+        evaluateStudentAccessGate();
+        showToast(`Kode baru ${stu.name}: ${newCode}`, 'success', 2600);
+      };
+      if (hasOld) {
+        openConfirm('Acak Ulang Kode Siswa?', `Ganti kode "${stu.accessCode}" milik ${stu.name} dengan kode baru? Link lama siswa ini otomatis tidak berlaku.`, doRegen);
+      } else {
+        await doRegen();
+      }
+    }
+
+    async function generateMissingCodesForAll() {
+      if (!teacherAuthenticated) return;
+      const usedSet = new Set(memoryStore.roster.map(r => String(r.accessCode || '').toUpperCase()).filter(Boolean));
+      const updated = [];
+      for (const stu of memoryStore.roster) {
+        if (!String(stu.accessCode || '').trim()) {
+          stu.accessCode = generateUniqueAccessCode(stu.className, usedSet);
+          stu.codeUpdatedAtMs = Date.now();
+          updated.push(stu);
+        }
+      }
+      if (updated.length === 0) {
+        showToast('Semua siswa sudah memiliki kode akses unik!', 'info', 2000);
+        return;
+      }
+      await window.cloudBridge.saveRosterBatch(updated);
+      renderRosterTable();
+      evaluateStudentAccessGate();
+      showToast(`Berhasil membuat ${updated.length} kode akses unik otomatis!`, 'success', 2800);
+    }
+
+    function exportRosterCodesExcel() {
+      if (!teacherAuthenticated) return;
+      const clsFilter = document.getElementById('roster-filter-class').value;
+      const list = memoryStore.roster
+        .filter(r => clsFilter === 'ALL' || normalizeClassName(r.className) === clsFilter)
+        .sort((a, b) => (a.className || '').localeCompare(b.className || '') || (a.name || '').localeCompare(b.name || '', 'id'));
+      if (list.length === 0) {
+        showToast('Belum ada data siswa untuk diekspor.', 'warning');
+        return;
+      }
+      const rows = list.map((stu, i) => {
+        const cls = normalizeClassName(stu.className, '7A');
+        const matches = memoryStore.records.filter(rec =>
+          (rec.accessCode && stu.accessCode && rec.accessCode === stu.accessCode) ||
+          (rec.studentId && rec.studentId === stu.id) ||
+          (rec.studentName.trim().toLowerCase() === stu.name.trim().toLowerCase() && normalizeClassName(rec.className) === cls)
+        );
+        const best = matches.length > 0 ? Math.max(...matches.map(m => Number(m.percentage || 0))) : '-';
+        return `<tr>
+          <td>${i + 1}</td>
+          <td>${escapeHtml(stu.id)}</td>
+          <td>${escapeHtml(stu.studentCode || '-')}</td>
+          <td>${escapeHtml(stu.name)}</td>
+          <td>${escapeHtml(cls)}</td>
+          <td><b>${escapeHtml(stu.accessCode || '-')}</b></td>
+          <td>${escapeHtml(stu.accessCode ? buildStudentLink(stu) : '-')}</td>
+          <td>${matches.length > 0 ? 'Sudah Main' : 'Belum Main'}</td>
+          <td>${best}</td>
+        </tr>`;
+      }).join('');
+      const html = `<html><head><meta charset="utf-8"/></head><body>
+        <h3>DAFTAR KODE &amp; LINK KHUSUS SISWA — SMP NEGERI 3 BESUKI</h3>
+        <table border="1" cellspacing="0" cellpadding="5">
+          <tr><th>No</th><th>ID Sistem</th><th>ID/NISN</th><th>Nama Siswa</th><th>Kelas</th><th>Kode Akses Unik</th><th>Link Khusus Siswa</th><th>Status</th><th>Nilai Terbaik</th></tr>
+          ${rows}
+        </table></body></html>`;
+      const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Kode_Link_Siswa_SejarahUang_${clsFilter}.xls`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('File Excel daftar kode & link khusus berhasil diunduh.', 'success');
+    }
+
+    function printStudentCards() {
+      if (!teacherAuthenticated) return;
+      const clsFilter = document.getElementById('roster-filter-class').value;
+      const list = memoryStore.roster
+        .filter(r => clsFilter === 'ALL' || normalizeClassName(r.className) === clsFilter)
+        .sort((a, b) => (a.className || '').localeCompare(b.className || '') || (a.name || '').localeCompare(b.name || '', 'id'));
+      if (list.length === 0) {
+        showToast('Belum ada data siswa untuk dicetak kartunya.', 'warning');
+        return;
+      }
+      const cardsHtml = list.map(stu => `
+        <div class="student-access-card">
+          <div style="font-size:0.75rem; font-weight:900; color:#1e3a8a; border-bottom:1.5px solid #cbd5e1; padding-bottom:4px; margin-bottom:6px;">
+            🏫 SMP NEGERI 3 BESUKI • KARTU AKSES SISWA
+          </div>
+          <div style="font-size:1rem; font-weight:900; color:#0f172a;">${escapeHtml(stu.name)}</div>
+          <div style="font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:6px;">
+            Kelas: <strong>${escapeHtml(normalizeClassName(stu.className, '7A'))}</strong>
+            ${stu.studentCode ? ` • ID/NISN: <strong>${escapeHtml(stu.studentCode)}</strong>` : ''}
+          </div>
+          <div style="background:#fef9c3; border:2px solid #eab308; border-radius:8px; padding:6px 10px; text-align:center; margin-bottom:6px;">
+            <div style="font-size:0.68rem; font-weight:800; color:#854d0e;">KODE AKSES PRIBADI</div>
+            <div style="font-family:monospace; font-size:1.25rem; font-weight:900; color:#0c1f4a; letter-spacing:1.2px;">${escapeHtml(stu.accessCode || 'BELUM ADA')}</div>
+          </div>
+          <div style="font-size:0.65rem; font-weight:700; color:#475569; word-break:break-all; line-height:1.3;">
+            Link: ${escapeHtml(stu.accessCode ? buildStudentLink(stu) : '-')}
+          </div>
+          <div style="font-size:0.65rem; font-weight:800; color:#b91c1c; margin-top:4px;">
+            *Khusus atas nama siswa di atas. Jangan dibagikan ke teman.
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('print-report-area').innerHTML = `
+        <div style="margin-bottom:12px;">
+          <h2 style="margin:0;">KARTU KODE AKSES SISWA — PETUALANGAN SEJARAH UANG</h2>
+          <p style="font-size:0.85rem;">Filter Kelas: ${escapeHtml(clsFilter)} • Total: ${list.length} kartu</p>
+        </div>
+        <div class="cards-print-grid">${cardsHtml}</div>
+      `;
+      document.body.classList.remove('print-mode-cert', 'print-mode-report');
+      document.body.classList.add('print-mode-cards');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-mode-cards'), 600);
+    }
+
+    async function addSingleRosterStudent() {
+      if (!teacherAuthenticated) return;
+      const studentCode = (document.getElementById('roster-manual-code')?.value || '').trim();
+      const name = (document.getElementById('roster-manual-name').value || '').trim();
+      const cls = normalizeClassName(document.getElementById('roster-manual-class').value, '7A') || '7A';
+      if (name.length < 2) { showToast('Isi nama siswa dengan lengkap.', 'warning'); return; }
+      const item = {
+        id: generateId('stu'),
+        studentCode,
+        name,
+        className: cls,
+        accessCode: generateUniqueAccessCode(cls),
+        createdAtMs: Date.now()
+      };
+      memoryStore.roster.push(item);
+      await window.cloudBridge.saveRosterBatch([item]);
+      document.getElementById('roster-manual-name').value = '';
+      if (document.getElementById('roster-manual-code')) document.getElementById('roster-manual-code').value = '';
+      renderRosterTable();
+      onHomeClassChanged();
+      evaluateStudentAccessGate();
+      showToast(`${name} (${cls}) ditambahkan dengan kode otomatis: ${item.accessCode}`, 'success', 3200);
+    }
+
+    function deleteOneRoster(id) {
+      if (!teacherAuthenticated) return;
+      const stu = memoryStore.roster.find(r => r.id === id);
+      openConfirm('Hapus Siswa dari Daftar?', `Hapus "${stu ? stu.name : 'siswa'}" beserta kode aksesnya dari daftar kelas?`, async () => {
+        memoryStore.roster = memoryStore.roster.filter(r => r.id !== id);
+        await window.cloudBridge.deleteRosterItem(id);
+        if (urlAccessState.verifiedStudent && urlAccessState.verifiedStudent.id === id) {
+          urlAccessState.verifiedStudent = null;
+        }
+        renderRosterTable();
+        onHomeClassChanged();
+        evaluateStudentAccessGate();
+        showToast('Siswa dihapus dari daftar.', 'info');
+      });
+    }
+
+    function confirmClearRoster() {
+      if (!teacherAuthenticated) return;
+      openConfirm('Kosongkan Seluruh Daftar Siswa?', 'Semua nama siswa & kode akses di cloud akan dihapus.', async () => {
+        memoryStore.roster = [];
+        urlAccessState.verifiedStudent = null;
+        await window.cloudBridge.clearRoster();
+        renderRosterTable();
+        onHomeClassChanged();
+        evaluateStudentAccessGate();
+        showToast('Daftar siswa dikosongkan.', 'info');
+      });
+    }
+
+    function parseDelimitedText(text, defaultCls) {
+      const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      const usedSet = new Set(memoryStore.roster.map(r => String(r.accessCode || '').toUpperCase()).filter(Boolean));
+
+      for (const line of lines) {
+        let sep = line.includes('\t') ? '\t' : (line.includes(';') ? ';' : ',');
+        const cols = line.split(sep).map(c => c.replace(/^"|"$/g, '').trim()).filter(Boolean);
+        if (cols.length === 0) continue;
+
+        // Lewati baris header
+        const joinedLow = cols.join(' ').toLowerCase();
+        if (joinedLow.includes('nama') && (joinedLow.includes('kelas') || joinedLow.includes('nisn') || joinedLow.includes('no'))) continue;
+
+        let cls = '';
+        let name = '';
+        let studentCode = '';
+
+        // Deteksi kolom kelas terlebih dahulu
+        const clsIdx = cols.findIndex(c => Boolean(normalizeClassName(c, '')));
+        if (clsIdx >= 0) cls = normalizeClassName(cols[clsIdx], defaultCls);
+
+        // Sisanya adalah kandidat nomor urut, ID/NISN, atau nama
+        const remain = cols.filter((_, idx) => idx !== clsIdx);
+        for (const token of remain) {
+          // Abaikan nomor urut pendek 1-3 digit
+          if (/^\d{1,3}$/.test(token)) continue;
+          // Jika angka/kode tanpa spasi panjang >= 4 -> dianggap ID/NISN
+          if (/^[A-Za-z0-9\-_]{4,24}$/.test(token) && /\d/.test(token) && !studentCode) {
+            studentCode = token;
+            continue;
           }
+          if (!name) name = token;
         }
-        name = String(name || '').trim();
-        if (name.length >= 2) {
-          parsed.push({ name, className: cls });
+
+        if (!name && remain.length > 0) {
+          name = remain.find(c => !/^\d{1,3}$/.test(c)) || '';
         }
+
+        name = name.replace(/\s+/g, ' ').trim();
+        if (name.length < 2) continue;
+
+        const finalCls = cls || defaultCls;
+        const isDup = memoryStore.roster.some(r =>
+          r.name.trim().toLowerCase() === name.toLowerCase() && normalizeClassName(r.className) === finalCls
+        );
+        const autoCode = isDup ? '' : generateUniqueAccessCode(finalCls, usedSet);
+        parsed.push({ name, className: finalCls, studentCode, accessCode: autoCode, isDup });
       }
       return parsed;
     }
 
     function showRosterPreview(items) {
-      if (!items.length) {
-        showToast('Tidak ditemukan data siswa yang valid. Periksa format teks/file.', 'warning');
-        return;
-      }
-      const existingKeys = new Set(memoryStore.roster.map(r => `${r.name.toLowerCase()}|${normalizeClassName(r.className)}`));
-      const seenNew = new Set();
-      rosterPreviewItems = items.map(it => {
-        const key = `${it.name.toLowerCase()}|${it.className}`;
-        const dup = existingKeys.has(key) || seenNew.has(key);
-        seenNew.add(key);
-        return { ...it, duplicate: dup };
-      });
-      const freshCount = rosterPreviewItems.filter(x => !x.duplicate).length;
+      rosterPreviewItems = items;
+      const box = document.getElementById('roster-preview-box');
+      const tbody = document.getElementById('roster-preview-tbody');
+      const newCount = items.filter(x => !x.isDup).length;
       document.getElementById('roster-preview-title').textContent =
-        `Pratinjau: ${freshCount} siswa baru siap disimpan (${rosterPreviewItems.length - freshCount} duplikat dilewati)`;
-      document.getElementById('roster-preview-tbody').innerHTML = rosterPreviewItems.map((it, idx) => `
+        `Pratinjau: ${items.length} baris ditemukan (${newCount} siswa baru siap dibuatkan kode otomatis)`;
+      tbody.innerHTML = items.map((it, i) => `
         <tr>
-          <td>${idx + 1}</td>
+          <td>${i + 1}</td>
+          <td>${escapeHtml(it.studentCode || '-')}</td>
           <td><strong>${escapeHtml(it.name)}</strong></td>
           <td><span class="badge badge-blue">${escapeHtml(it.className)}</span></td>
-          <td>${it.duplicate ? '<span class="badge badge-orange">Duplikat (Lewati)</span>' : '<span class="badge badge-green">Baru</span>'}</td>
+          <td>${it.accessCode ? `<span class="code-chip">${escapeHtml(it.accessCode)}</span>` : '-'}</td>
+          <td>${it.isDup ? '<span class="badge badge-orange">Sudah Ada</span>' : '<span class="badge badge-green">Baru ✓</span>'}</td>
         </tr>
       `).join('');
-      document.getElementById('roster-preview-box').style.display = 'block';
+      box.style.display = items.length > 0 ? 'block' : 'none';
+      if (items.length === 0) showToast('Tidak ada data siswa valid yang terbaca.', 'warning');
     }
 
     function parsePastedRoster() {
       if (!teacherAuthenticated) return;
-      const raw = document.getElementById('roster-paste-area').value;
-      const defCls = document.getElementById('roster-default-class').value || '7A';
-      showRosterPreview(parseDelimitedText(raw, defCls));
+      const text = document.getElementById('roster-paste-area').value;
+      const defCls = document.getElementById('roster-default-class').value;
+      showRosterPreview(parseDelimitedText(text, defCls));
+    }
+
+    async function commitRosterPreview() {
+      if (!teacherAuthenticated) return;
+      const toAdd = rosterPreviewItems
+        .filter(x => !x.isDup)
+        .map(x => ({
+          id: generateId('stu'),
+          studentCode: x.studentCode || '',
+          name: x.name,
+          className: x.className,
+          accessCode: x.accessCode || generateUniqueAccessCode(x.className),
+          createdAtMs: Date.now()
+        }));
+      if (toAdd.length === 0) { showToast('Semua siswa pada pratinjau sudah terdaftar.', 'info'); return; }
+      memoryStore.roster.push(...toAdd);
+      const saved = await window.cloudBridge.saveRosterBatch(toAdd);
+      cancelRosterPreview();
+      document.getElementById('roster-paste-area').value = '';
+      renderRosterTable();
+      onHomeClassChanged();
+      evaluateStudentAccessGate();
+      showToast(saved ? `${toAdd.length} siswa & kode unik tersimpan ke Cloud!` : `${toAdd.length} siswa & kode unik ditambahkan ke sesi.`, 'success');
     }
 
     function cancelRosterPreview() {
@@ -4053,732 +5144,602 @@ Dewi Lestari; 9C"></textarea>
       document.getElementById('roster-preview-box').style.display = 'none';
     }
 
-    async function commitRosterPreview() {
-      if (!teacherAuthenticated) return;
-      const toAdd = rosterPreviewItems
-        .filter(it => !it.duplicate)
-        .map(it => ({ id: generateId('stu'), name: it.name, className: it.className }));
-      if (toAdd.length === 0) {
-        showToast('Semua data di pratinjau merupakan duplikat.', 'info');
-        cancelRosterPreview();
-        return;
-      }
-      memoryStore.roster.push(...toAdd);
-      await window.cloudBridge.saveRosterBatch(toAdd);
-      cancelRosterPreview();
-      document.getElementById('roster-paste-area').value = '';
-      renderRosterTable();
-      onHomeClassChanged();
-      showToast(`${toAdd.length} siswa berhasil disimpan ke daftar kelas!`, 'success');
-    }
-
-    function loadSheetJsIfNeeded() {
+    function ensureSheetJsLoaded() {
       return new Promise((resolve) => {
-        if (typeof window.XLSX !== 'undefined') return resolve(true);
-        const s = document.createElement('script');
-        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-        s.onload = () => resolve(typeof window.XLSX !== 'undefined');
-        s.onerror = () => resolve(false);
-        document.head.appendChild(s);
+        if (window.XLSX) return resolve(true);
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+        script.onload = () => resolve(Boolean(window.XLSX));
+        script.onerror = () => resolve(false);
+        document.head.appendChild(script);
       });
     }
 
     async function handleRosterFileUpload(event) {
-      if (!teacherAuthenticated) return;
-      const file = event.target.files && event.target.files[0];
+      const file = event.target.files?.[0];
       if (!file) return;
-      const defCls = document.getElementById('roster-default-class').value || '7A';
-      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const defCls = document.getElementById('roster-default-class').value;
+      const ext = file.name.split('.').pop().toLowerCase();
 
       if (ext === 'csv' || ext === 'tsv' || ext === 'txt') {
         const text = await file.text();
         showRosterPreview(parseDelimitedText(text, defCls));
-        event.target.value = '';
-        return;
-      }
-
-      const loaded = await loadSheetJsIfNeeded();
-      if (!loaded) {
-        // Fallback: coba baca sebagai tabel HTML (.xls template) atau teks
-        const txt = await file.text();
-        if (/<tr/i.test(txt)) {
-          const doc = new DOMParser().parseFromString(txt, 'text/html');
-          const rows = Array.from(doc.querySelectorAll('tr')).map(tr =>
-            Array.from(tr.querySelectorAll('td,th')).map(td => td.textContent.trim()).join('\t')
-          ).join('\n');
-          showRosterPreview(parseDelimitedText(rows, defCls));
+      } else {
+        showToast('Membaca file Excel...', 'info', 2000);
+        const ok = await ensureSheetJsLoaded();
+        if (ok && window.XLSX) {
+          try {
+            const buf = await file.arrayBuffer();
+            const wb = window.XLSX.read(buf, { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const csv = window.XLSX.utils.sheet_to_csv(ws, { FS: '\t' });
+            showRosterPreview(parseDelimitedText(csv, defCls));
+          } catch (err) {
+            showToast('File Excel tidak terbaca. Coba simpan sebagai CSV atau Copy-Paste langsung.', 'error', 4000);
+          }
         } else {
-          showToast('SheetJS tidak dapat dimuat offline. Gunakan Copy-Paste atau simpan file sebagai .CSV!', 'warning', 4200);
+          showToast('Pembaca .xlsx tidak tersedia saat offline. Gunakan format CSV atau Copy-Paste langsung.', 'warning', 4000);
         }
-        event.target.value = '';
-        return;
-      }
-
-      try {
-        const data = new Uint8Array(await file.arrayBuffer());
-        const wb = window.XLSX.read(data, { type: 'array' });
-        const sheet = wb.Sheets[wb.SheetNames[0]];
-        const rows = window.XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-        const textLines = rows.map(r => r.map(cell => String(cell).trim()).join('\t')).join('\n');
-        showRosterPreview(parseDelimitedText(textLines, defCls));
-      } catch (e) {
-        showToast('Gagal membaca file Excel. Coba gunakan Copy-Paste atau format CSV.', 'error');
       }
       event.target.value = '';
     }
 
     function downloadRosterTemplate() {
-      const html = `<html><head><meta charset="UTF-8"></head><body>
+      const html = `<html><head><meta charset="utf-8"/></head><body>
         <table border="1">
-          <tr><th>No</th><th>Nama Siswa</th><th>Kelas</th></tr>
-          <tr><td>1</td><td>Contoh Nama Siswa 1</td><td>7A</td></tr>
-          <tr><td>2</td><td>Contoh Nama Siswa 2</td><td>8B</td></tr>
-          <tr><td>3</td><td>Contoh Nama Siswa 3</td><td>9C</td></tr>
+          <tr><th>ID/NISN</th><th>Nama</th><th>Kelas</th></tr>
+          <tr><td>0087123451</td><td>Ahmad Pratama</td><td>7A</td></tr>
+          <tr><td>0087123452</td><td>Siti Aisyah</td><td>7B</td></tr>
+          <tr><td>0087123453</td><td>Budi Santoso</td><td>8C</td></tr>
+          <tr><td>0087123454</td><td>Dewi Lestari</td><td>9D</td></tr>
         </table></body></html>`;
-      triggerDownload(html, 'template_siswa_smpn3_besuki.xls', 'application/vnd.ms-excel');
-      showToast('Template Excel diunduh!', 'success');
-    }
-
-    async function addSingleRosterStudent() {
-      if (!teacherAuthenticated) return;
-      const nameEl = document.getElementById('roster-manual-name');
-      const clsEl = document.getElementById('roster-manual-class');
-      const name = (nameEl.value || '').trim();
-      const cls = normalizeClassName(clsEl.value, '7A') || '7A';
-      if (name.length < 2) {
-        showToast('Masukkan nama lengkap siswa minimal 2 karakter.', 'warning');
-        return;
-      }
-      const exists = memoryStore.roster.some(r => r.name.toLowerCase() === name.toLowerCase() && normalizeClassName(r.className) === cls);
-      if (exists) {
-        showToast('Siswa tersebut sudah ada di daftar kelas ini.', 'warning');
-        return;
-      }
-      const item = { id: generateId('stu'), name, className: cls };
-      memoryStore.roster.push(item);
-      await window.cloudBridge.saveRosterBatch([item]);
-      nameEl.value = '';
-      renderRosterTable();
-      onHomeClassChanged();
-      showToast(`${name} (${cls}) ditambahkan.`, 'success');
-    }
-
-    function renderRosterTable() {
-      if (!teacherAuthenticated) return;
-      const clsFilter = document.getElementById('roster-filter-class').value;
-      const list = memoryStore.roster
-        .filter(r => clsFilter === 'ALL' || normalizeClassName(r.className) === clsFilter)
-        .sort((a, b) => a.className.localeCompare(b.className) || a.name.localeCompare(b.name, 'id'));
-
-      document.getElementById('roster-count-label').textContent = `Total: ${list.length} siswa`;
-      const tbody = document.getElementById('roster-table-tbody');
-      if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:16px; color:var(--slate-500); font-weight:800;">Belum ada daftar siswa. Impor via Excel / Copy-Paste di atas.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map((stu, i) => {
-        const matches = memoryStore.records.filter(rec =>
-          String(rec.studentName || '').toLowerCase() === stu.name.toLowerCase() &&
-          normalizeClassName(rec.className) === normalizeClassName(stu.className)
-        );
-        const best = matches.length ? Math.max(...matches.map(m => Number(m.percentage || 0))) : null;
-        return `
-          <tr>
-            <td>${i + 1}</td>
-            <td><strong>${escapeHtml(stu.name)}</strong></td>
-            <td><span class="badge badge-blue">${escapeHtml(stu.className)}</span></td>
-            <td>${best !== null ? '<span class="badge badge-green">Sudah Bermain</span>' : '<span class="badge badge-orange">Belum Bermain</span>'}</td>
-            <td><strong>${best !== null ? best + '%' : '-'}</strong></td>
-            <td><button type="button" class="btn btn-red btn-sm" onclick="deleteOneRoster('${escapeHtml(stu.id)}')">Hapus</button></td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function deleteOneRoster(id) {
-      if (!teacherAuthenticated) return;
-      memoryStore.roster = memoryStore.roster.filter(r => r.id !== id);
-      await window.cloudBridge.deleteRosterItem(id);
-      renderRosterTable();
-      onHomeClassChanged();
-      showToast('Siswa dihapus dari daftar.', 'info');
-    }
-
-    function confirmClearRoster() {
-      if (!teacherAuthenticated) return;
-      openConfirm('Hapus Seluruh Daftar Siswa?', 'Daftar nama siswa (roster) di cloud akan dikosongkan. Nilai di Rekap Nilai tidak akan ikut terhapus.', async () => {
-        const ids = memoryStore.roster.map(r => r.id);
-        memoryStore.roster = [];
-        await window.cloudBridge.clearRoster(ids);
-        renderRosterTable();
-        onHomeClassChanged();
-        showToast('Daftar siswa telah dikosongkan.', 'success');
-      });
-    }
-
-    function triggerDownload(content, filename, mime) {
-      const blob = new Blob([content], { type: `${mime};charset=utf-8;` });
-      const url = URL.createObjectURL(blob);
+      const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' });
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Template_Data_Siswa_SMPN3Besuki.xls';
       a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     }
 
     function exportRecapExcel() {
       if (!teacherAuthenticated) return;
-      if (memoryStore.records.length === 0) {
-        showToast('Belum ada data nilai untuk diekspor.', 'warning');
-        return;
-      }
-      const rows = memoryStore.records.map((r, i) => `
+      const clsFilter = document.getElementById('teacher-filter-class').value;
+      const list = memoryStore.records.filter(r => clsFilter === 'ALL' || normalizeClassName(r.className) === clsFilter);
+      const rows = list.map((r, i) => `
         <tr>
           <td>${i + 1}</td>
           <td>${escapeHtml(r.studentName)}</td>
+          <td>${escapeHtml(r.accessCode || '-')}</td>
           <td>${escapeHtml(normalizeClassName(r.className, '7A'))}</td>
-          <td>${Number(r.percentage || 0)}%</td>
+          <td>${Number(r.percentage || 0)}</td>
           <td>${Number(r.score || 0)}</td>
-          <td>${r.correct}</td>
-          <td>${r.wrong}</td>
-          <td>${r.stars || 0}</td>
+          <td>${Number(r.correct || 0)}</td>
+          <td>${Number(r.wrong || 0)}</td>
           <td>${Number(r.percentage || 0) >= KKM_SCORE ? 'Tuntas' : 'Belum Tuntas'}</td>
-          <td>${escapeHtml(r.predicate || '')}</td>
+          <td>${escapeHtml(r.rankTitle || '-')}</td>
           <td>${escapeHtml(formatDateTimeId(r.createdAtMs))}</td>
         </tr>`).join('');
-
-      const html = `<html><head><meta charset="UTF-8"></head><body>
+      const html = `<html><head><meta charset="utf-8"/></head><body>
         <h3>REKAP NILAI PETUALANGAN SEJARAH UANG — SMP NEGERI 3 BESUKI</h3>
-        <table border="1">
-          <tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Nilai (%)</th><th>Poin</th><th>Benar</th><th>Salah</th><th>Bintang</th><th>Status</th><th>Predikat</th><th>Waktu</th></tr>
+        <table border="1" cellspacing="0" cellpadding="5">
+          <tr><th>No</th><th>Nama Siswa</th><th>Kode Akses</th><th>Kelas</th><th>Nilai (%)</th><th>Poin</th><th>Benar</th><th>Salah</th><th>Status</th><th>Gelar</th><th>Waktu</th></tr>
           ${rows}
         </table></body></html>`;
-      triggerDownload(html, 'rekap_petualangan_sejarah_uang_smpn3_besuki.xls', 'application/vnd.ms-excel');
-      showToast('Rekap Excel (.xls) berhasil diunduh!', 'success');
+      const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Rekap_Nilai_Sejarah_Uang_${clsFilter}.xls`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('File Excel berhasil diunduh.', 'success');
     }
 
     function exportRecapPdf() {
       if (!teacherAuthenticated) return;
+      const clsFilter = document.getElementById('teacher-filter-class').value;
+      const list = memoryStore.records.filter(r => clsFilter === 'ALL' || normalizeClassName(r.className) === clsFilter);
       const area = document.getElementById('print-report-area');
-      const total = memoryStore.records.length;
-      const avg = total ? Math.round(memoryStore.records.reduce((s, r) => s + Number(r.percentage || 0), 0) / total) : 0;
-      const tuntas = memoryStore.records.filter(r => Number(r.percentage || 0) >= KKM_SCORE).length;
-
       area.innerHTML = `
-        <div style="text-align:center; border-bottom:3px double #000; padding-bottom:10px; margin-bottom:14px;">
-          <h2 style="margin:0;">SMP NEGERI 3 BESUKI</h2>
-          <div style="font-weight:700;">LAPORAN REKAP NILAI GAME EDUKASI IPS KELAS 7 — PETUALANGAN SEJARAH UANG</div>
-          <div style="font-size:12px;">Tanggal Cetak: ${escapeHtml(formatDateTimeId(Date.now()))} • Total Data: ${total} Siswa • Rata-rata: ${avg}% • Tuntas (≥${KKM_SCORE}): ${tuntas}</div>
-        </div>
-        <table border="1" style="width:100%; border-collapse:collapse; font-size:12px;">
-          <thead>
-            <tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Nilai (%)</th><th>Poin</th><th>Benar/Salah</th><th>Status</th><th>Waktu</th></tr>
-          </thead>
+        <h2 style="margin-bottom:4px;">LAPORAN HASIL BELAJAR — PETUALANGAN SEJARAH UANG</h2>
+        <p style="margin-bottom:12px;">IPS - SMPN 3 BESUKI • Filter Kelas: ${escapeHtml(clsFilter)} • Dicetak: ${escapeHtml(formatDateTimeId(Date.now()))}</p>
+        <table style="width:100%; border-collapse:collapse; font-size:0.85rem;" border="1" cellpadding="6">
+          <thead><tr style="background:#e2e8f0;"><th>No</th><th>Nama Siswa</th><th>Kode</th><th>Kelas</th><th>Nilai (%)</th><th>Poin</th><th>Benar/Salah</th><th>Status</th></tr></thead>
           <tbody>
-            ${memoryStore.records.map((r, i) => `
-              <tr>
-                <td>${i + 1}</td>
-                <td>${escapeHtml(r.studentName)}</td>
-                <td>${escapeHtml(normalizeClassName(r.className, '7A'))}</td>
-                <td>${Number(r.percentage || 0)}%</td>
-                <td>${Number(r.score || 0)}</td>
-                <td>${r.correct}/${r.wrong}</td>
-                <td>${Number(r.percentage || 0) >= KKM_SCORE ? 'Tuntas' : 'Belum Tuntas'}</td>
-                <td>${escapeHtml(formatDateTimeId(r.createdAtMs))}</td>
-              </tr>`).join('')}
+            ${list.map((r, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(r.studentName)}</td><td>${escapeHtml(r.accessCode || '-')}</td><td>${escapeHtml(normalizeClassName(r.className, '7A'))}</td><td>${Number(r.percentage || 0)}%</td><td>${Number(r.score || 0)}</td><td>${r.correct}/${r.wrong}</td><td>${Number(r.percentage || 0) >= KKM_SCORE ? 'Tuntas' : 'Belum Tuntas'}</td></tr>`).join('')}
           </tbody>
         </table>
       `;
-      document.body.classList.remove('print-mode-cert');
+      document.body.classList.remove('print-mode-cert', 'print-mode-cards');
       document.body.classList.add('print-mode-report');
       window.print();
-      setTimeout(() => document.body.classList.remove('print-mode-report'), 500);
+      setTimeout(() => document.body.classList.remove('print-mode-report'), 600);
+    }
+
+    function renderQuestionBank() {
+      if (!teacherAuthenticated) return;
+      const lvl = document.getElementById('bank-filter-level').value;
+      const zn = document.getElementById('bank-filter-zone').value;
+      const list = QUESTION_BANK.filter(item =>
+        (lvl === 'ALL' || item.level === lvl) && (zn === 'ALL' || String(item.zone) === zn)
+      );
+      document.getElementById('teacher-bank-list').innerHTML = list.map(q => `
+        <div style="border:2px solid var(--blue-200); border-radius:14px; padding:12px; background:var(--white);">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+            <span class="badge badge-blue">Soal #${q.id}</span>
+            <span class="badge badge-gold">Zona ${q.zone}</span>
+            <span class="badge ${q.level === 'HOTS' ? 'badge-red' : q.level === 'MOTS' ? 'badge-orange' : 'badge-green'}">${escapeHtml(q.level)}</span>
+            <span class="badge badge-purple">${escapeHtml(q.type)}</span>
+          </div>
+          <div style="font-weight:900; color:var(--blue-900); font-size:0.9rem; margin-bottom:6px;">${escapeHtml(q.q)}</div>
+          <div style="font-size:0.82rem; font-weight:700; color:var(--green-700);">✅ Kunci: ${escapeHtml(q.opts[q.a])}</div>
+          <div style="font-size:0.78rem; font-weight:700; color:var(--slate-600); margin-top:2px;">💡 Pembahasan: ${escapeHtml(q.exp)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openChangePinModal() {
+      if (!teacherAuthenticated) return;
+      ['pin-old-input', 'pin-new-input', 'pin-confirm-input'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('change-pin-msg').textContent = '';
+      openModal('modal-change-pin');
+    }
+
+    async function saveNewPin() {
+      if (!teacherAuthenticated) return;
+      const oldPin = document.getElementById('pin-old-input').value.trim();
+      const newPin = document.getElementById('pin-new-input').value.trim();
+      const cfmPin = document.getElementById('pin-confirm-input').value.trim();
+      const msg = document.getElementById('change-pin-msg');
+
+      if (hashPin(oldPin) !== memoryStore.pinConfig.hash) {
+        msg.textContent = 'PIN saat ini tidak sesuai.';
+        return;
+      }
+      if (!/^\d{4,6}$/.test(newPin)) {
+        msg.textContent = 'PIN baru harus 4 sampai 6 digit angka.';
+        return;
+      }
+      if (newPin !== cfmPin) {
+        msg.textContent = 'Konfirmasi PIN baru tidak cocok.';
+        return;
+      }
+      const nextCfg = { hash: hashPin(newPin), custom: true, updatedAtMs: Date.now() };
+      memoryStore.pinConfig = nextCfg;
+      const ok = await window.cloudBridge.savePinConfig(nextCfg);
+      closeModal('modal-change-pin');
+      showToast(ok ? 'PIN Guru berhasil diganti & disinkronkan ke Cloud!' : 'PIN Guru diperbarui untuk sesi ini.', 'success');
     }
 
     /* ---------------------------------------------------------------------
-       BAGIAN 10: STATUS CLOUD, SHARE LINK HP SISWA & INISIALISASI
+       BAGIAN 11: STATUS CLOUD, SHARE LINK & SINKRONISASI UI
        --------------------------------------------------------------------- */
     function updateCloudUi() {
       const pill = document.getElementById('hud-cloud-pill');
-      const label = document.getElementById('hud-cloud-label');
+      const lbl = document.getElementById('hud-cloud-label');
       const homeInfo = document.getElementById('home-cloud-info');
       const tBar = document.getElementById('teacher-cloud-bar');
       const tUid = document.getElementById('teacher-cloud-uid');
-      const mDesc = document.getElementById('share-cloud-status-desc');
-      const mUid = document.getElementById('share-cloud-uid');
-      const setupGuide = document.getElementById('share-cloud-setup-guide');
+      const sDesc = document.getElementById('share-cloud-status-desc');
+      const sUid = document.getElementById('share-cloud-uid');
+      const guide = document.getElementById('share-cloud-setup-guide');
       const retryBtn = document.getElementById('btn-retry-cloud');
 
+      const online = cloudStatus.state === 'online';
+      const offline = cloudStatus.state === 'offline';
+
       if (pill) {
-        pill.classList.remove('online', 'offline');
-        if (cloudStatus.state === 'online') pill.classList.add('online');
-        else if (cloudStatus.state === 'offline') pill.classList.add('offline');
+        pill.classList.toggle('online', online);
+        pill.classList.toggle('offline', offline);
       }
-      if (label) {
-        label.textContent = cloudStatus.state === 'online'
-          ? 'Cloud Aktif'
-          : (cloudStatus.state === 'offline' ? 'Mode Sementara' : 'Cloud...');
-      }
+      if (lbl) lbl.textContent = online ? 'Cloud Aktif' : offline ? 'Mode Sementara' : 'Cloud...';
       if (homeInfo) {
-        homeInfo.textContent = cloudStatus.state === 'online'
-          ? '☁️ Cloud Aktif — Hasil bermain dari HP otomatis terkirim ke Bapak/Ibu Guru!'
-          : (cloudStatus.state === 'offline'
-              ? '⚠️ Mode Sementara — Permainan tetap berjalan lancar; aktifkan Firebase untuk sinkronisasi online.'
-              : '☁️ Menghubungkan ke cloud untuk sinkronisasi otomatis hasil belajar...');
+        homeInfo.textContent = online
+          ? '☁️ Cloud aktif — nilai & verifikasi kode siswa tersinkronisasi otomatis ke Menu Guru.'
+          : offline
+          ? '💡 Cloud belum terhubung (game tetap bisa dimainkan). Klik lencana "Mode Sementara" di atas untuk status koneksi.'
+          : '☁️ Menghubungkan ke cloud untuk sinkronisasi otomatis...';
       }
-      if (tBar) {
-        tBar.textContent = cloudStatus.state === 'online'
-          ? '☁️ Cloud Terhubung Real-Time — Semua hasil HP siswa langsung masuk otomatis'
-          : `⚠️ ${cloudStatus.message}`;
-      }
-      if (tUid) tUid.textContent = cloudStatus.uid ? `ID: ${cloudStatus.uid}` : 'ID: Belum terhubung';
-      if (mDesc) mDesc.textContent = cloudStatus.message;
-      if (mUid) mUid.textContent = cloudStatus.uid || 'Belum terhubung';
-      if (setupGuide) {
-        const needsSetup = cloudStatus.state === 'offline' && [
-          'auth/configuration-not-found',
-          'auth/operation-not-allowed',
-          'auth/admin-restricted-operation',
-          'auth/unauthorized-domain',
-          'permission-denied'
-        ].includes(cloudStatus.code);
-        setupGuide.style.display = needsSetup ? 'block' : 'none';
-      }
-      if (retryBtn) {
-        retryBtn.style.display = cloudStatus.state === 'online' ? 'none' : 'inline-flex';
-        retryBtn.disabled = cloudStatus.state === 'connecting';
-      }
+      if (tBar) tBar.textContent = online ? '☁️ Cloud aktif — data siswa, kode & kunci tersinkronisasi real-time.' : (cloudStatus.message || 'Mode sementara');
+      if (tUid) tUid.textContent = cloudStatus.uid ? `ID: ${cloudStatus.uid}` : '';
+      if (sDesc) sDesc.textContent = cloudStatus.message || '';
+      if (sUid) sUid.textContent = cloudStatus.uid || 'Belum terhubung';
+      if (guide) guide.style.display = (offline && teacherAuthenticated) ? 'block' : 'none';
+      if (retryBtn) retryBtn.style.display = offline ? 'inline-flex' : 'none';
     }
 
     function openShareModal() {
       playSfx('click');
-      const input = document.getElementById('share-url-input');
-      if (input) input.value = window.location.href;
+      const urlInput = document.getElementById('share-url-input');
+      if (urlInput) urlInput.value = getCleanBaseUrl();
+      // Tampilkan link khusus guru HANYA jika guru sudah terautentikasi PIN
+      const tWrap = document.getElementById('share-teacher-link-wrap');
+      const tIn = document.getElementById('share-teacher-url-input');
+      if (tWrap && tIn) {
+        tWrap.style.display = teacherAuthenticated ? 'block' : 'none';
+        tIn.value = buildTeacherLink();
+      }
       updateCloudUi();
       openModal('modal-share');
     }
 
     function copyGameShareLink() {
-      const url = document.getElementById('share-url-input').value;
-      if (copyTextSafe(url)) {
-        showToast('Tautan game berhasil disalin! Bagikan ke grup WhatsApp kelas.', 'success');
-      } else {
-        showToast('Tahan lalu salin tautan pada kotak teks secara manual.', 'info');
-      }
+      const url = getCleanBaseUrl();
+      const ok = copyTextSafe(url);
+      showToast(ok ? 'Link umum game berhasil disalin!' : 'Gagal menyalin otomatis. Salin manual dari kotak tautan.', ok ? 'success' : 'warning');
     }
 
     function retryCloudConnect() {
-      playSfx('click');
-      if (typeof window.retryCloudConnection === 'function') {
-        window.retryCloudConnection();
+      if (typeof window.__connectCloud === 'function') {
+        window.__connectCloud();
       } else {
-        showToast('Modul cloud belum siap. Muat ulang halaman ini.', 'error');
+        window.location.reload();
       }
     }
 
-    // Callback dari modul Firebase
-    window.onCloudStateChanged = (status) => {
+    // Handler global dari modul Cloud Firebase
+    window.onCloudStatusChange = (status) => {
       cloudStatus = { ...cloudStatus, ...status };
       updateCloudUi();
+      evaluateStudentAccessGate();
     };
 
-    window.onCloudDataUpdated = (kind) => {
-      if (kind === 'roster') {
-        onHomeClassChanged();
-        if (teacherAuthenticated) renderRosterTable();
-      } else if (kind === 'records') {
+    window.onCloudDataUpdated = (type) => {
+      updateHud();
+      updateTeacherLockUi();
+      if (type === 'session') {
+        const s = getSession();
+        // Jangan timpa input nama jika sedang dalam mode link khusus siswa yang terverifikasi
+        if (!urlAccessState.isStudentLinkMode && !isStudentGateRequired()) {
+          if (s.playerClass) document.getElementById('player-class-input').value = normalizeClassName(s.playerClass, '7A');
+          if (s.playerName && !document.getElementById('player-name-input').value) {
+            document.getElementById('player-name-input').value = s.playerName;
+          }
+        }
+      } else if (type === 'records') {
         if (teacherAuthenticated) {
           renderTeacherRecap();
           renderRosterTable();
         }
-      } else if (kind === 'session') {
-        const s = memoryStore.session;
-        if (s && s.playerName) {
-          const nameIn = document.getElementById('player-name-input');
-          const clsIn = document.getElementById('player-class-input');
-          if (nameIn && !nameIn.value) nameIn.value = s.playerName;
-          if (clsIn && s.playerClass) clsIn.value = normalizeClassName(s.playerClass, '7A');
+      } else if (type === 'roster') {
+        urlAccessState.rosterLoadedOnce = true;
+        onHomeClassChanged();
+        // Bila kode siswa di URL/verifikasi sudah dihapus atau diganti guru, evaluasi ulang segera!
+        if (urlAccessState.verifiedStudent) {
+          const stillValid = findRosterStudentByCodeOrId(urlAccessState.verifiedStudent.accessCode, urlAccessState.verifiedStudent.id);
+          if (!stillValid) {
+            urlAccessState.verifiedStudent = null;
+            showToast('Kode akses siswa telah diperbarui oleh guru. Silakan verifikasi ulang.', 'warning', 3200);
+            goHome();
+          }
         }
-        updateHud();
+        evaluateStudentAccessGate();
+        if (teacherAuthenticated) renderRosterTable();
+      } else if (type === 'accessControl') {
+        updateTeacherLockUi();
+        evaluateStudentAccessGate();
       }
     };
 
-    // Dukungan keyboard fisik pada modal PIN
+    /* ---------------------------------------------------------------------
+       BAGIAN 12: INISIALISASI HALAMAN SAAT PERTAMA DIBUKA
+       --------------------------------------------------------------------- */
     document.addEventListener('keydown', (e) => {
+      // Pintasan keyboard rahasia guru: Ctrl + Shift + G (atau Cmd + Shift + G)
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'G' || e.key === 'g')) {
+        e.preventDefault();
+        openTeacherLoginDirect();
+        return;
+      }
+
       const pinModal = document.getElementById('modal-pin');
-      if (!pinModal || !pinModal.classList.contains('open')) return;
-      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); appendPin(e.key); }
-      else if (e.key === 'Backspace') { e.preventDefault(); backspacePin(); }
-      else if (e.key === 'Enter') { e.preventDefault(); submitTeacherPin(); }
-      else if (e.key === 'Escape') { closeModal('modal-pin'); }
+      if (pinModal && pinModal.classList.contains('open')) {
+        if (/^\d$/.test(e.key)) { e.preventDefault(); appendPin(e.key); }
+        else if (e.key === 'Backspace') { e.preventDefault(); backspacePin(); }
+        else if (e.key === 'Enter') { e.preventDefault(); submitTeacherPin(); }
+        else if (e.key === 'Escape') { closeModal('modal-pin'); }
+      } else if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      }
     });
 
     window.addEventListener('resize', resizeConfettiCanvas);
 
-    // Inisialisasi aplikasi secara aman (baik sebelum maupun sesudah DOMContentLoaded)
-    function initApp() {
-      populateClassSelects();
+    window.onload = function () {
       initFloatingCoins();
       resizeConfettiCanvas();
+      populateClassSelects();
       onHomeClassChanged();
+      setupGateKeyboardShortcuts();
       updateHud();
       updateCloudUi();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
-    }
+      updateTeacherLockUi();
+      evaluateStudentAccessGate();
+    };
   </script>
 
   <!-- =====================================================================
-       MODUL FIREBASE CLOUD REAL-TIME (petualangansejarahuang)
+       MODUL CLOUD FIREBASE (PENYIMPANAN OTOMATIS, KODE SISWA & KUNCI GURU)
        ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getFirestore, doc, setDoc, deleteDoc, getDocs, collection, onSnapshot, writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const appId = 'petualangan-sejarah-uang-smpn3-besuki';
-    let app = null;
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let isConnecting = false;
-    let listenersAttached = false;
-
-    function notifyStatus(state, message, uid = '', code = '') {
-      if (typeof window.onCloudStateChanged === 'function') {
-        window.onCloudStateChanged({ state, message, uid, code });
-      }
-    }
-
-    function normalizeCls(raw, fallback = '7A') {
-      if (typeof window.normalizeClassName === 'function') {
-        return window.normalizeClassName(raw, fallback) || fallback;
-      }
-      return raw || fallback;
-    }
-
-    // Implementasi Cloud Bridge (Mematuhi RULE 1, RULE 2, RULE 3 Firestore)
-    window.cloudBridge = {
-      isOnline: () => Boolean(currentUser && db),
-
-      async saveSession(sessionData) {
-        if (!currentUser || !db) return false;
-        try {
-          const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current');
-          await setDoc(ref, {
-            playerName: sessionData.playerName || '',
-            playerClass: normalizeCls(sessionData.playerClass, '7A'),
-            unlockedZone: Number(sessionData.unlockedZone) || 1,
-            savedToRecap: Boolean(sessionData.savedToRecap),
-            currentRunRecordId: sessionData.currentRunRecordId || null,
-            zonesJson: JSON.stringify(sessionData.zones || {}),
-            updatedAtMs: Date.now()
-          });
-          return true;
-        } catch (err) {
-          console.warn('Gagal simpan sesi ke cloud:', err?.code || err);
-          return false;
-        }
-      },
-
-      async clearSession() {
-        if (!currentUser || !db) return false;
-        try {
-          await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current'));
-          return true;
-        } catch (err) {
-          console.warn('Gagal hapus sesi cloud:', err?.code || err);
-          return false;
-        }
-      },
-
-      async saveRecord(record) {
-        if (!currentUser || !db || !record || !record.id) return false;
-        try {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'records', record.id);
-          await setDoc(ref, {
-            id: record.id,
-            studentName: record.studentName || '',
-            className: normalizeCls(record.className, '7A'),
-            score: Number(record.score) || 0,
-            correct: Number(record.correct) || 0,
-            wrong: Number(record.wrong) || 0,
-            percentage: Number(record.percentage) || 0,
-            stars: Number(record.stars) || 0,
-            highestLevel: Number(record.highestLevel) || 1,
-            rankTitle: record.rankTitle || '',
-            predicate: record.predicate || '',
-            zonesJson: JSON.stringify(record.zones || {}),
-            createdAtMs: Number(record.createdAtMs) || Date.now(),
-            ownerUid: currentUser.uid
-          });
-          return true;
-        } catch (err) {
-          console.warn('Gagal simpan rekap nilai ke cloud:', err?.code || err);
-          return false;
-        }
-      },
-
-      async deleteRecord(recordId) {
-        if (!currentUser || !db || !recordId) return false;
-        try {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'records', recordId));
-          return true;
-        } catch (err) {
-          console.warn('Gagal hapus record cloud:', err?.code || err);
-          return false;
-        }
-      },
-
-      async clearRecords(ids = []) {
-        if (!currentUser || !db) return false;
-        try {
-          await Promise.all(ids.map(id => deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'records', id))));
-          return true;
-        } catch (err) {
-          console.warn('Gagal mengosongkan records cloud:', err?.code || err);
-          return false;
-        }
-      },
-
-      async saveRosterBatch(items = []) {
-        if (!currentUser || !db || !items.length) return false;
-        try {
-          await Promise.all(items.map(item =>
-            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'roster', item.id), {
-              id: item.id,
-              name: item.name,
-              className: normalizeCls(item.className, '7A'),
-              updatedAtMs: Date.now()
-            })
-          ));
-          return true;
-        } catch (err) {
-          console.warn('Gagal simpan roster cloud:', err?.code || err);
-          return false;
-        }
-      },
-
-      async deleteRosterItem(id) {
-        if (!currentUser || !db || !id) return false;
-        try {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'roster', id));
-          return true;
-        } catch (err) {
-          console.warn('Gagal hapus siswa cloud:', err?.code || err);
-          return false;
-        }
-      },
-
-      async clearRoster(ids = []) {
-        if (!currentUser || !db) return false;
-        try {
-          await Promise.all(ids.map(id => deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'roster', id))));
-          return true;
-        } catch (err) {
-          console.warn('Gagal kosongkan roster cloud:', err?.code || err);
-          return false;
-        }
-      },
-
-      async savePinConfig(pinConfig) {
-        if (!currentUser || !db || !pinConfig || !pinConfig.hash) return false;
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'teacher_auth'), {
-            hash: pinConfig.hash,
-            custom: Boolean(pinConfig.custom),
-            updatedAtMs: Date.now()
-          });
-          return true;
-        } catch (err) {
-          console.warn('Gagal simpan PIN cloud:', err?.code || err);
-          return false;
-        }
-      }
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyA53cB1n8bP4G3u92y8R6j1P0x2s1W9",
+      authDomain: "petualangansejarahuang.firebaseapp.com",
+      projectId: "petualangansejarahuang",
+      storageBucket: "petualangansejarahuang.firebasestorage.app",
+      messagingSenderId: "1234567890",
+      appId: "1:1234567890:web:abc123def456"
     };
 
-    async function initCloud() {
-      if (isConnecting || (currentUser && listenersAttached)) return;
-      isConnecting = true;
-      notifyStatus('connecting', 'Menghubungkan ke penyimpanan cloud...', currentUser?.uid || '', '');
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'smpn3besuki-sejarah-uang';
+    let firebaseConfig = DEFAULT_FIREBASE_CONFIG;
+    try {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        firebaseConfig = JSON.parse(__firebase_config);
+      }
+    } catch (e) {
+      firebaseConfig = DEFAULT_FIREBASE_CONFIG;
+    }
 
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let unsubscribers = [];
+
+    function notifyStatus(state, message, code = '') {
+      if (typeof window.onCloudStatusChange === 'function') {
+        window.onCloudStatusChange({
+          state,
+          uid: currentUser?.uid || '',
+          message,
+          code
+        });
+      }
+    }
+
+    function stopAllListeners() {
+      unsubscribers.forEach(fn => { try { fn(); } catch (e) {} });
+      unsubscribers = [];
+    }
+
+    // Mengubah pesan error Firebase menjadi instruksi singkat & jelas berbahasa Indonesia
+    function friendlyAuthError(err) {
+      const code = String(err?.code || '');
+      if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') {
+        return 'Anonymous Sign-in belum diaktifkan di Firebase Console.';
+      }
+      if (code === 'auth/unauthorized-domain') {
+        return `Domain "${window.location.hostname}" belum terdaftar di Authorized domains Firebase.`;
+      }
+      if (code === 'auth/invalid-api-key') {
+        return 'Konfigurasi Firebase API key tidak sesuai.';
+      }
+      return 'Koneksi cloud belum aktif — permainan berjalan dalam mode sementara.';
+    }
+
+    async function setupListeners() {
+      if (!currentUser || !db) return;
+      stopAllListeners();
+      const store = window.getMemoryStoreRef();
+
+      // 1. Rekap Nilai (Publik - path sesuai RULE 1)
+      const recordsCol = collection(db, 'artifacts', appId, 'public', 'data', 'records');
+      unsubscribers.push(onSnapshot(recordsCol, (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+        store.records = list;
+        window.onCloudDataUpdated?.('records');
+      }, (err) => {
+        console.error('Error listener records:', err);
+      }));
+
+      // 2. Daftar Siswa & Kode Unik (Publik - path sesuai RULE 1)
+      const rosterCol = collection(db, 'artifacts', appId, 'public', 'data', 'roster');
+      unsubscribers.push(onSnapshot(rosterCol, (snap) => {
+        const list = [];
+        snap.forEach(d => {
+          const data = d.data() || {};
+          list.push({
+            id: d.id,
+            ...data,
+            className: window.normalizeClassName(data.className, '7A') || '7A',
+            accessCode: String(data.accessCode || '').trim().toUpperCase(),
+            studentCode: String(data.studentCode || '').trim()
+          });
+        });
+        store.roster = list;
+        window.onCloudDataUpdated?.('roster');
+      }, (err) => {
+        console.error('Error listener roster:', err);
+      }));
+
+      // 3. Pengaturan PIN Guru (Publik - hanya hash, tanpa PIN mentah)
+      const pinDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'teacher_auth');
+      unsubscribers.push(onSnapshot(pinDoc, (snap) => {
+        if (snap.exists() && snap.data()?.hash) {
+          store.pinConfig = snap.data();
+        }
+      }, (err) => {
+        console.error('Error listener teacher_auth:', err);
+      }));
+
+      // 4. Pengaturan Kunci Menu Guru & Mode Kode Siswa (Publik - real-time ke semua HP siswa!)
+      const accessDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'access_control');
+      unsubscribers.push(onSnapshot(accessDoc, (snap) => {
+        if (snap.exists()) {
+          const d = snap.data() || {};
+          store.accessControl = {
+            teacherMenuLocked: Boolean(d.teacherMenuLocked),
+            requireStudentCode: Boolean(d.requireStudentCode),
+            requireNameConfirmOnLink: d.requireNameConfirmOnLink !== false,
+            updatedAtMs: Number(d.updatedAtMs || 0)
+          };
+          window.onCloudDataUpdated?.('accessControl');
+        }
+      }, (err) => {
+        console.error('Error listener access_control:', err);
+      }));
+
+      // 5. Sesi Pemain (Privat per userId sesuai RULE 1)
+      const sessionDoc = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current');
+      unsubscribers.push(onSnapshot(sessionDoc, (snap) => {
+        if (snap.exists()) {
+          const incoming = snap.data();
+          const urlState = window.getUrlAccessStateRef?.();
+          // Saat membuka Link Khusus Siswa, cegah sesi lama milik siswa lain menimpa identitas
+          if (urlState && urlState.isStudentLinkMode) {
+            if (urlState.verifiedStudent && incoming.accessCode === urlState.verifiedStudent.accessCode && incoming.studentId === urlState.verifiedStudent.id) {
+              store.session = incoming;
+              window.onCloudDataUpdated?.('session');
+            }
+          } else if (incoming && typeof incoming === 'object') {
+            store.session = incoming;
+            window.onCloudDataUpdated?.('session');
+          }
+        }
+      }, (err) => {
+        console.error('Error listener session:', err);
+      }));
+    }
+
+    async function connectCloud() {
+      notifyStatus('connecting', 'Menghubungkan ke penyimpanan cloud...');
       try {
-        const firebaseConfig = {
-          apiKey: "AIzaSyCMRpbIhWQmvdyFKPR8rVSG9HRNHCIcygQ",
-          authDomain: "petualangansejarahuang.firebaseapp.com",
-          projectId: "petualangansejarahuang",
-          storageBucket: "petualangansejarahuang.firebasestorage.app",
-          messagingSenderId: "154367144317",
-          appId: "1:154367144317:web:fb0d2e3c5a5659fccf9c14",
-          measurementId: "G-5HRZN4QPT5"
-        };
-
         if (!app) {
           app = initializeApp(firebaseConfig);
           auth = getAuth(app);
           db = getFirestore(app);
         }
 
-        // RULE 3: Autentikasi terlebih dahulu sebelum query Firestore
-        let cred = null;
+        // RULE 3: Autentikasi terlebih dahulu & await sebelum query Firestore
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          try {
-            cred = await signInWithCustomToken(auth, __initial_auth_token);
-          } catch (tokenErr) {
-            // Token lingkungan berbeda proyek -> fallback ke login anonim
-            cred = await signInAnonymously(auth);
-          }
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
         } else {
-          cred = await signInAnonymously(auth);
-        }
-        currentUser = cred.user;
-
-        notifyStatus('online', `Terhubung ke Cloud (${firebaseConfig.projectId})! Semua progres & nilai siswa otomatis tersimpan secara online.`, currentUser.uid, '');
-
-        const store = window.getMemoryStoreRef();
-
-        if (!listenersAttached) {
-          listenersAttached = true;
-
-          // RULE 2: Query koleksi sederhana tanpa orderBy/where/limit
-          const recordsRef = collection(db, 'artifacts', appId, 'public', 'data', 'records');
-          onSnapshot(
-            recordsRef,
-            (snap) => {
-              if (!currentUser) return;
-              const list = [];
-              snap.forEach((d) => {
-                const data = d.data() || {};
-                let parsedZones = data.zones || {};
-                if (typeof data.zonesJson === 'string') {
-                  try { parsedZones = JSON.parse(data.zonesJson); } catch (e) {}
-                }
-                list.push({
-                  ...data,
-                  id: data.id || d.id,
-                  className: normalizeCls(data.className, '7A'),
-                  zones: parsedZones,
-                  createdAtMs: Number(data.createdAtMs) || 0
-                });
-              });
-              list.sort((a, b) => b.createdAtMs - a.createdAtMs);
-              store.records = list;
-              window.onCloudDataUpdated('records');
-            },
-            (err) => {
-              console.warn('Listener records cloud bermasalah:', err?.code || err);
-              const msg = err && err.code === 'permission-denied'
-                ? 'Akses database ditolak (permission-denied). Perbarui Firestore Security Rules di Firebase Console.'
-                : 'Koneksi rekap cloud terganggu. Coba segarkan halaman.';
-              notifyStatus('offline', msg, currentUser?.uid || '', err?.code || '');
-            }
-          );
-
-          const rosterRef = collection(db, 'artifacts', appId, 'public', 'data', 'roster');
-          onSnapshot(
-            rosterRef,
-            (snap) => {
-              if (!currentUser) return;
-              const list = [];
-              snap.forEach((d) => {
-                const data = d.data() || {};
-                if (data.name) {
-                  list.push({
-                    id: data.id || d.id,
-                    name: data.name,
-                    className: normalizeCls(data.className, '7A')
-                  });
-                }
-              });
-              store.roster = list;
-              window.onCloudDataUpdated('roster');
-            },
-            (err) => {
-              console.warn('Listener roster cloud bermasalah:', err?.code || err);
-            }
-          );
-
-          const pinRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'teacher_auth');
-          onSnapshot(
-            pinRef,
-            (snap) => {
-              if (!currentUser) return;
-              if (snap.exists()) {
-                const data = snap.data();
-                if (data && data.hash) {
-                  store.pinConfig = { hash: data.hash, custom: Boolean(data.custom) };
-                  window.onCloudDataUpdated('pin');
-                }
-              }
-            },
-            (err) => {
-              console.warn('Listener pengaturan PIN cloud bermasalah:', err?.code || err);
-            }
-          );
-
-          const sessionRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current');
-          onSnapshot(
-            sessionRef,
-            (snap) => {
-              if (!currentUser) return;
-              if (snap.exists()) {
-                const data = snap.data() || {};
-                let parsedZones = {};
-                if (typeof data.zonesJson === 'string') {
-                  try { parsedZones = JSON.parse(data.zonesJson); } catch (e) {}
-                }
-                store.session = {
-                  playerName: data.playerName || '',
-                  playerClass: normalizeCls(data.playerClass, '7A'),
-                  unlockedZone: Number(data.unlockedZone) || 1,
-                  savedToRecap: Boolean(data.savedToRecap),
-                  currentRunRecordId: data.currentRunRecordId || null,
-                  zones: parsedZones
-                };
-              }
-              window.onCloudDataUpdated('session');
-            },
-            (err) => {
-              console.warn('Listener sesi cloud bermasalah:', err?.code || err);
-            }
-          );
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
         }
 
-        // Kirim ulang data lokal sementara apabila pemain sudah bermain sebelum cloud terhubung
-        if (store.session && store.session.playerName) {
-          await window.cloudBridge.saveSession(store.session);
+        if (!currentUser) {
+          notifyStatus('offline', 'Gagal memperoleh sesi pengguna cloud.');
+          return;
         }
-        if (Array.isArray(store.records) && store.records.length > 0) {
-          await Promise.all(store.records.map(rec => window.cloudBridge.saveRecord(rec)));
-        }
+
+        await setupListeners();
+        notifyStatus('online', 'Terhubung ke Cloud! Hasil, kode siswa & kunci menu guru otomatis tersinkronisasi.');
       } catch (err) {
-        const code = (err && err.code) || '';
-        let msg = 'Gagal terhubung ke cloud. Periksa koneksi internet Anda.';
-        if (code === 'auth/configuration-not-found') {
-          msg = 'Firebase Authentication belum diaktifkan. Buka Build → Authentication → Get started, lalu aktifkan Anonymous di Firebase Console.';
-        } else if (code === 'auth/operation-not-allowed' || code === 'auth/admin-restricted-operation') {
-          msg = 'Login anonim belum aktif. Aktifkan Authentication → Sign-in method → Anonymous di Firebase Console.';
-        } else if (code === 'auth/unauthorized-domain') {
-          msg = 'Domain belum diizinkan. Tambahkan domain Anda di Firebase Authentication → Settings → Authorized domains.';
-        } else if (code === 'permission-denied') {
-          msg = 'Izin Firestore ditolak. Perbarui Firestore Security Rules di Firebase Console.';
-        }
-        console.warn('Status Cloud:', msg, code ? `(${code})` : err);
-        notifyStatus('offline', msg, '', code);
-      } finally {
-        isConnecting = false;
+        currentUser = null;
+        notifyStatus('offline', friendlyAuthError(err), String(err?.code || ''));
       }
     }
 
-    window.retryCloudConnection = () => initCloud();
-    initCloud();
+    // Bridge operasi penyimpanan ke Firestore (selalu dijaga if (!currentUser || !db) return false;)
+    window.cloudBridge = {
+      isOnline: () => Boolean(currentUser && db),
+
+      saveSession: async (sessionData) => {
+        if (!currentUser || !db) return false;
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current'), sessionData);
+          return true;
+        } catch (e) { console.error(e); return false; }
+      },
+
+      clearSession: async () => {
+        if (!currentUser || !db) return false;
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current'));
+          return true;
+        } catch (e) { console.error(e); return false; }
+      },
+
+      saveRecord: async (record) => {
+        if (!currentUser || !db) return false;
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'records', record.id), record);
+          return true;
+        } catch (e) { console.error(e); return false; }
+      },
+
+      deleteRecord: async (recordId) => {
+        if (!currentUser || !db) return false;
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'records', recordId));
+          return true;
+        } catch (e) { console.error(e); return false; }
+      },
+
+      clearRecords: async () => {
+        if (!currentUser || !db) return false;
+        try {
+          const snap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'records'));
+          const batch = writeBatch(db);
+          snap.forEach(d => batch.delete(d.ref));
+          await batch.commit();
+          return true;
+        } catch (e) { console.error(e); return false; }
+      },
+
+      saveRosterBatch: async (items) => {
+        if (!currentUser || !db || !Array.isArray(items) || items.length === 0) return false;
+        try {
+          const chunkSize = 400;
+          for (let i = 0; i < items.length; i += chunkSize) {
+            const batch = writeBatch(db);
+            items.slice(i, i + chunkSize).forEach(it => {
+              batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'roster', it.id), it);
+            });
+            await batch.commit();
+          }
+          return true;
+        } catch (e) { console.error(e); return false; }
+      },
+
+      deleteRosterItem: async (id) => {
+        if (!currentUser || !db) return false;
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'roster', id));
+          return true;
+        } catch (e) { console.error(e); return false; }
+      },
+
+      clearRoster: async () => {
+        if (!currentUser || !db) return false;
+        try {
+          const snap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'roster'));
+          const batch = writeBatch(db);
+          snap.forEach(d => batch.delete(d.ref));
+          await batch.commit();
+          return true;
+        } catch (e) { console.error(e); return false; }
+      },
+
+      savePinConfig: async (cfg) => {
+        if (!currentUser || !db) return false;
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'teacher_auth'), cfg);
+          return true;
+        } catch (e) { console.error(e); return false; }
+      },
+
+      saveAccessControl: async (ctrl) => {
+        if (!currentUser || !db) return false;
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'access_control'), ctrl);
+          return true;
+        } catch (e) { console.error(e); return false; }
+      }
+    };
+
+    window.__connectCloud = connectCloud;
+    connectCloud();
   </script>
 </body>
 </html>
