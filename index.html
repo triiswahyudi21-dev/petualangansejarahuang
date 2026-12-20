@@ -2084,20 +2084,40 @@ Dewi Lestari; 9C"></textarea>
       <div id="share-cloud-status-desc" style="font-size:0.9rem; font-weight:800; color:var(--blue-900); margin-bottom:10px;">
         Menghubungkan ke penyimpanan cloud...
       </div>
+      <div id="share-cloud-error-code" style="display:none; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.76rem; font-weight:800; color:var(--red-700); background:var(--red-50); border:1.5px solid var(--red-500); border-radius:10px; padding:6px 10px; margin-bottom:10px;"></div>
 
       <div style="background:var(--blue-50); border:2px solid var(--blue-100); border-radius:14px; padding:10px 12px; margin-bottom:12px;">
         <div style="font-size:0.75rem; font-weight:900; color:var(--blue-800); margin-bottom:4px;">ID Perangkat / Pengguna Aktif:</div>
         <div class="uid-chip" id="share-cloud-uid">Belum terhubung</div>
       </div>
 
-      <div id="share-cloud-setup-guide" style="display:none; background:var(--gold-50); border:2px solid var(--gold-400); border-radius:14px; padding:10px 12px; margin-bottom:12px; font-size:0.8rem; font-weight:700; color:var(--slate-700);">
-        <div style="color:var(--orange-700); font-weight:900; margin-bottom:4px;">🔧 Cara Mengaktifkan Cloud (1 Kali Saja):</div>
-        <ol style="padding-left:18px; line-height:1.55;">
-          <li>Buka <strong>Firebase Console</strong> &rarr; pilih proyek <strong>petualangansejarahuang</strong>.</li>
-          <li>Masuk ke menu <strong>Build &rarr; Authentication</strong> &rarr; klik <strong>Get started</strong>.</li>
-          <li>Pilih tab <strong>Sign-in method &rarr; Anonymous</strong> &rarr; aktifkan <strong>Enable</strong> &rarr; klik <strong>Save</strong>.</li>
-          <li>Pastikan <strong>Build &rarr; Firestore Database</strong> sudah dibuat &amp; <strong>Rules</strong> mengizinkan baca/tulis pada <code>artifacts/...</code> untuk pengguna yang login.</li>
-          <li>Di <strong>Authentication &rarr; Settings &rarr; Authorized domains</strong>, tambahkan domain Anda.</li>
+      <div id="share-cloud-setup-guide" style="display:none; background:var(--gold-50); border:2px solid var(--gold-400); border-radius:14px; padding:12px; margin-bottom:12px; font-size:0.8rem; font-weight:700; color:var(--slate-700);">
+        <div style="color:var(--orange-700); font-weight:900; margin-bottom:6px;">🔧 Checklist Wajib Firebase untuk Vercel:</div>
+        <ol style="padding-left:18px; line-height:1.6;">
+          <li><strong>Konfigurasi Firebase Permanen Terpasang</strong>: proyek <code>petualangansejarahuang</code> sudah ditanam permanen di dalam <code>index.html</code> sehingga langsung terbaca di Vercel/GitHub.</li>
+          <li><strong>Aktifkan Login Anonim</strong>: buka <strong>Build &rarr; Authentication &rarr; Sign-in method &rarr; Anonymous &rarr; Enable &rarr; Save</strong>.</li>
+          <li>
+            <strong>Tambahkan Domain Vercel</strong> di <strong>Authentication &rarr; Settings &rarr; Authorized domains</strong>:
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:4px;">
+              <span class="code-chip" id="share-current-domain">-</span>
+              <button type="button" class="btn btn-outline btn-xs" onclick="copyCurrentDomain()">📋 Salin Domain</button>
+            </div>
+          </li>
+          <li>
+            <strong>Buat Firestore Database &amp; Terbitkan Rules</strong> (Build &rarr; Firestore Database &rarr; Rules):
+            <pre id="share-firestore-rules-box" style="margin-top:6px; padding:8px 10px; border-radius:10px; background:#0f172a; color:#e2e8f0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.7rem; overflow-x:auto; white-space:pre;">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/public/data/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    match /artifacts/{appId}/users/{userId}/{document=**} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+    }
+  }
+}</pre>
+            <button type="button" class="btn btn-blue btn-xs" style="margin-top:6px;" onclick="copyFirestoreRules()">📋 Salin Firestore Rules</button>
+          </li>
         </ol>
       </div>
 
@@ -2178,6 +2198,40 @@ Dewi Lestari; 9C"></textarea>
     }
 
     const DEFAULT_PIN_HASH = hashPin(String.fromCharCode(49, 50, 51, 52));
+    const ACCESS_CONTROL_STORAGE_KEY = 'psu_access_control_v1';
+    let pendingAccessSyncUntil = 0;
+
+    // Baca cadangan status kunci guru lokal agar tetap terkunci meski halaman dimuat ulang saat offline
+    function loadLocalAccessControl() {
+      try {
+        const raw = localStorage.getItem(ACCESS_CONTROL_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return null;
+        return {
+          teacherMenuLocked: Boolean(parsed.teacherMenuLocked),
+          requireStudentCode: Boolean(parsed.requireStudentCode),
+          requireNameConfirmOnLink: parsed.requireNameConfirmOnLink !== false,
+          updatedAtMs: Number(parsed.updatedAtMs || 0)
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Simpan cadangan status kunci guru lokal secara aman
+    function saveLocalAccessControl(ctrl) {
+      try {
+        localStorage.setItem(ACCESS_CONTROL_STORAGE_KEY, JSON.stringify({
+          teacherMenuLocked: Boolean(ctrl?.teacherMenuLocked),
+          requireStudentCode: Boolean(ctrl?.requireStudentCode),
+          requireNameConfirmOnLink: ctrl?.requireNameConfirmOnLink !== false,
+          updatedAtMs: Number(ctrl?.updatedAtMs || 0)
+        }));
+      } catch (e) {}
+    }
+    window.saveLocalAccessControl = saveLocalAccessControl;
+    window.getPendingAccessSyncUntil = () => pendingAccessSyncUntil;
 
     // Penyimpanan memori aktif (tersinkronisasi otomatis ke Firestore saat cloud online)
     const memoryStore = {
@@ -2185,7 +2239,7 @@ Dewi Lestari; 9C"></textarea>
       records: [],
       roster: [],
       pinConfig: { hash: DEFAULT_PIN_HASH, custom: false },
-      accessControl: {
+      accessControl: loadLocalAccessControl() || {
         teacherMenuLocked: false,
         requireStudentCode: false,
         requireNameConfirmOnLink: true,
@@ -4504,58 +4558,124 @@ Dewi Lestari; 9C"></textarea>
       if (Date.now() >= pinLockUntil) document.getElementById('pin-error-msg').textContent = '';
     }
 
+    // Menghapus satu digit terakhir pada input PIN guru
     function backspacePin() {
+      if (Date.now() < pinLockUntil) return;
+      if (pinBuffer.length === 0) return;
       playSfx('click');
       pinBuffer = pinBuffer.slice(0, -1);
       updatePinDots();
+      document.getElementById('pin-error-msg').textContent = '';
     }
 
+    // Memverifikasi PIN guru lalu membuka Dashboard Guru jika cocok
     function submitTeacherPin() {
-      if (Date.now() < pinLockUntil) { updatePinLockUi(); return; }
-      const errEl = document.getElementById('pin-error-msg');
-      if (!pinBuffer) {
-        errEl.textContent = 'Masukkan PIN guru terlebih dahulu.';
+      const now = Date.now();
+      if (now < pinLockUntil) {
+        updatePinLockUi();
         return;
       }
-      if (hashPin(pinBuffer) === memoryStore.pinConfig.hash) {
-        teacherAuthenticated = true;
+
+      const errEl = document.getElementById('pin-error-msg');
+      if (pinBuffer.length < 4) {
+        playSfx('wrong');
+        if (errEl) errEl.textContent = 'Masukkan minimal 4 digit angka PIN.';
+        return;
+      }
+
+      const activeHash = (memoryStore.pinConfig && memoryStore.pinConfig.hash)
+        ? memoryStore.pinConfig.hash
+        : DEFAULT_PIN_HASH;
+
+      if (hashPin(pinBuffer) === activeHash) {
+        if (pinLockTimer) { clearInterval(pinLockTimer); pinLockTimer = null; }
         pinFailedAttempts = 0;
+        pinLockUntil = 0;
+        teacherAuthenticated = true;
         pinBuffer = '';
         updatePinDots();
+        if (errEl) errEl.textContent = '';
         closeModal('modal-pin');
         playSfx('correct');
         updateTeacherLockUi();
         openTeacherDashboard();
+        showToast('Berhasil masuk ke Dashboard Guru!', 'success', 2200);
+        return;
+      }
+
+      pinFailedAttempts++;
+      playSfx('wrong');
+      pinBuffer = '';
+      updatePinDots();
+      const keypad = document.getElementById('pin-keypad');
+      if (keypad) {
+        keypad.classList.remove('shake-lock');
+        void keypad.offsetWidth;
+        keypad.classList.add('shake-lock');
+      }
+
+      if (pinFailedAttempts >= PIN_MAX_ATTEMPTS) {
+        pinLockUntil = Date.now() + PIN_LOCK_SECONDS * 1000;
+        updatePinLockUi();
       } else {
-        playSfx('wrong');
-        pinFailedAttempts++;
-        pinBuffer = '';
-        updatePinDots();
-        if (pinFailedAttempts >= PIN_MAX_ATTEMPTS) {
-          pinLockUntil = Date.now() + PIN_LOCK_SECONDS * 1000;
-          updatePinLockUi();
-        } else {
-          errEl.textContent = `PIN tidak sesuai. Sisa percobaan: ${PIN_MAX_ATTEMPTS - pinFailedAttempts}.`;
-        }
+        const remain = PIN_MAX_ATTEMPTS - pinFailedAttempts;
+        if (errEl) errEl.textContent = `PIN salah! Sisa percobaan: ${remain} kali.`;
       }
     }
 
-    // Mengunci menu guru secara global di cloud dan keluar dari dashboard
-    async function lockAndLogoutTeacher() {
-      memoryStore.accessControl.teacherMenuLocked = true;
-      memoryStore.accessControl.updatedAtMs = Date.now();
-      const synced = await window.cloudBridge.saveAccessControl(memoryStore.accessControl);
+    // Mengunci menu guru secara instan (optimistik), keluar dari dashboard, lalu sinkron ke cloud di latar belakang
+    function lockAndLogoutTeacher() {
+      const nextAccess = {
+        ...memoryStore.accessControl,
+        teacherMenuLocked: true,
+        updatedAtMs: Date.now()
+      };
+      memoryStore.accessControl = nextAccess;
+      saveLocalAccessControl(nextAccess);
+      pendingAccessSyncUntil = Date.now() + 8000;
+
+      // Keluar & tutup seluruh modal guru seketika agar tidak macet menunggu respon Firestore
       teacherAuthenticated = false;
-      closeModal('modal-teacher');
-      updateTeacherLockUi();
-      evaluateStudentAccessGate();
+      pinBuffer = '';
+      try { updatePinDots(); } catch (e) {}
+      ['modal-teacher', 'modal-change-pin', 'modal-student-detail', 'modal-share', 'modal-pin'].forEach(id => {
+        try { closeModal(id); } catch (e) {}
+      });
+
+      try { updateTeacherLockUi(); } catch (e) {}
+      try { evaluateStudentAccessGate(); } catch (e) {}
+      try { playSfx('click'); } catch (e) {}
+
+      const isGuruUrl = typeof urlAccessState !== 'undefined' && urlAccessState.isTeacherModeUrl;
       showToast(
-        synced
-          ? '🔒 Menu Guru dikunci di semua perangkat! Siswa tidak dapat membukanya.'
-          : '🔒 Menu Guru dikunci di perangkat ini. Gunakan akses khusus guru untuk membuka kembali.',
-        'info',
+        isGuruUrl
+          ? '🔒 Menu Guru dikunci untuk semua siswa & Anda telah keluar. (Di Link Khusus Guru ini Anda tetap bisa masuk dengan PIN).'
+          : '🔒 Menu Guru dikunci & Anda telah keluar! Siswa tidak dapat membukanya.',
+        'success',
         3600
       );
+
+      // Sinkronkan status kunci ke Firestore di latar belakang tanpa memblokir tombol
+      if (window.cloudBridge && typeof window.cloudBridge.saveAccessControl === 'function') {
+        const payload = {
+          teacherMenuLocked: Boolean(nextAccess.teacherMenuLocked),
+          requireStudentCode: Boolean(nextAccess.requireStudentCode),
+          requireNameConfirmOnLink: Boolean(nextAccess.requireNameConfirmOnLink),
+          updatedAtMs: nextAccess.updatedAtMs
+        };
+        Promise.resolve(window.cloudBridge.saveAccessControl(payload))
+          .then((synced) => {
+            if (synced) {
+              pendingAccessSyncUntil = 0;
+              showToast('☁️ Status kunci Menu Guru tersinkronisasi ke semua perangkat siswa.', 'info', 2600);
+            } else {
+              showToast('⚠️ Menu Guru terkunci di perangkat ini. Cek koneksi/Firestore Rules agar terkunci juga di HP siswa.', 'warning', 3800);
+            }
+          })
+          .catch(() => {
+            showToast('⚠️ Menu Guru terkunci di perangkat ini. Sinkronisasi Cloud tertunda.', 'warning', 3600);
+          });
+      }
     }
 
     function openTeacherDashboard() {
@@ -4589,10 +4709,13 @@ Dewi Lestari; 9C"></textarea>
       memoryStore.accessControl.requireStudentCode = Boolean(document.getElementById('toggle-require-code')?.checked);
       memoryStore.accessControl.requireNameConfirmOnLink = Boolean(document.getElementById('toggle-confirm-name')?.checked);
       memoryStore.accessControl.updatedAtMs = Date.now();
+      saveLocalAccessControl(memoryStore.accessControl);
+      pendingAccessSyncUntil = Date.now() + 8000;
       updateTeacherLockUi();
       evaluateStudentAccessGate();
       const ok = await window.cloudBridge.saveAccessControl(memoryStore.accessControl);
-      showToast(ok ? 'Pengaturan kunci & akses tersimpan ke Cloud!' : 'Pengaturan aktif di sesi ini (hubungkan Cloud untuk sinkron ke HP siswa).', ok ? 'success' : 'warning', 2500);
+      if (ok) pendingAccessSyncUntil = 0;
+      showToast(ok ? 'Pengaturan kunci & akses tersimpan ke Cloud!' : 'Pengaturan aktif di perangkat ini (hubungkan Cloud untuk sinkron ke HP siswa).', ok ? 'success' : 'warning', 2500);
     }
 
     function copyTeacherSpecialLink() {
@@ -5320,12 +5443,15 @@ Dewi Lestari; 9C"></textarea>
       const tBar = document.getElementById('teacher-cloud-bar');
       const tUid = document.getElementById('teacher-cloud-uid');
       const sDesc = document.getElementById('share-cloud-status-desc');
+      const sErrCode = document.getElementById('share-cloud-error-code');
+      const sDomain = document.getElementById('share-current-domain');
       const sUid = document.getElementById('share-cloud-uid');
       const guide = document.getElementById('share-cloud-setup-guide');
       const retryBtn = document.getElementById('btn-retry-cloud');
 
       const online = cloudStatus.state === 'online';
       const offline = cloudStatus.state === 'offline';
+      const isTeacherOrMode = teacherAuthenticated || (typeof urlAccessState !== 'undefined' && urlAccessState.isTeacherModeUrl);
 
       if (pill) {
         pill.classList.toggle('online', online);
@@ -5342,9 +5468,36 @@ Dewi Lestari; 9C"></textarea>
       if (tBar) tBar.textContent = online ? '☁️ Cloud aktif — data siswa, kode & kunci tersinkronisasi real-time.' : (cloudStatus.message || 'Mode sementara');
       if (tUid) tUid.textContent = cloudStatus.uid ? `ID: ${cloudStatus.uid}` : '';
       if (sDesc) sDesc.textContent = cloudStatus.message || '';
+      if (sErrCode) {
+        if (offline && cloudStatus.code) {
+          sErrCode.style.display = 'block';
+          sErrCode.textContent = `Kode Error: ${cloudStatus.code}`;
+        } else {
+          sErrCode.style.display = 'none';
+          sErrCode.textContent = '';
+        }
+      }
+      if (sDomain) sDomain.textContent = window.location.hostname || '(file lokal)';
       if (sUid) sUid.textContent = cloudStatus.uid || 'Belum terhubung';
-      if (guide) guide.style.display = (offline && teacherAuthenticated) ? 'block' : 'none';
+      if (guide) guide.style.display = (offline && isTeacherOrMode) ? 'block' : 'none';
       if (retryBtn) retryBtn.style.display = offline ? 'inline-flex' : 'none';
+    }
+
+    function copyCurrentDomain() {
+      const host = window.location.hostname || '';
+      if (!host) {
+        showToast('Domain hanya tersedia saat sudah di-upload ke web (misal Vercel).', 'warning');
+        return;
+      }
+      const ok = copyTextSafe(host);
+      showToast(ok ? `Domain "${host}" berhasil disalin!` : 'Gagal menyalin otomatis, silakan salin manual.', ok ? 'success' : 'warning');
+    }
+
+    function copyFirestoreRules() {
+      const el = document.getElementById('share-firestore-rules-box');
+      if (!el) return;
+      const ok = copyTextSafe((el.textContent || '').trim());
+      showToast(ok ? 'Firestore Rules berhasil disalin! Tempel di Firebase Console → Firestore → Rules.' : 'Gagal menyalin otomatis.', ok ? 'success' : 'warning');
     }
 
     function openShareModal() {
@@ -5467,30 +5620,66 @@ Dewi Lestari; 9C"></textarea>
       getFirestore, doc, setDoc, deleteDoc, getDocs, collection, onSnapshot, writeBatch
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyA53cB1n8bP4G3u92y8R6j1P0x2s1W9",
+    // Konfigurasi Firebase permanen proyek Petualangan Sejarah Uang (IPS - SMPN 3 Besuki)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCMRpbIhWQmvdyFKPR8rVSG9HRNHCIcygQ",
       authDomain: "petualangansejarahuang.firebaseapp.com",
+      databaseURL: "https://petualangansejarahuang-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "petualangansejarahuang",
       storageBucket: "petualangansejarahuang.firebasestorage.app",
-      messagingSenderId: "1234567890",
-      appId: "1:1234567890:web:abc123def456"
+      messagingSenderId: "154367144317",
+      appId: "1:154367144317:web:fb0d2e3c5a5659fccf9c14",
+      measurementId: "G-5HRZN4QPT5"
     };
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'smpn3besuki-sejarah-uang';
-    let firebaseConfig = DEFAULT_FIREBASE_CONFIG;
-    try {
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        firebaseConfig = JSON.parse(__firebase_config);
-      }
-    } catch (e) {
-      firebaseConfig = DEFAULT_FIREBASE_CONFIG;
-    }
 
     let app = null;
     let auth = null;
     let db = null;
     let currentUser = null;
     let unsubscribers = [];
+    let firestoreReadOk = false;
+    let onlineFallbackTimer = null;
+
+    // Deteksi apakah config masih berupa nilai dummy/placeholder atau belum lengkap
+    function isPlaceholderFirebaseConfig(cfg) {
+      if (!cfg || typeof cfg !== 'object') return true;
+      const apiKey = String(cfg.apiKey || '').trim();
+      const authDomain = String(cfg.authDomain || '').trim();
+      const projectId = String(cfg.projectId || '').trim();
+      const appIdVal = String(cfg.appId || '').trim();
+      const senderId = String(cfg.messagingSenderId || '').trim();
+      if (!apiKey || !authDomain || !projectId || !appIdVal) return true;
+      if (apiKey === 'AIzaSyA53cB1n8bP4G3u92y8R6j1P0x2s1W9') return true;
+      if (senderId === '1234567890' || /abc123def456/i.test(appIdVal)) return true;
+      if (/ISI_|YOUR_|GANTI_/i.test(`${apiKey} ${projectId} ${appIdVal}`)) return true;
+      return false;
+    }
+
+    // Hapus nilai undefined agar penulisan Firestore tidak ditolak SDK
+    function sanitizeForFirestore(data) {
+      try {
+        return JSON.parse(JSON.stringify(data));
+      } catch (e) {
+        return data;
+      }
+    }
+
+    // Batas waktu agar operasi tulis Firestore tidak menggantung selamanya saat jaringan lambat/offline
+    function withTimeout(promise, ms = 4500) {
+      let timerId = null;
+      return Promise.race([
+        promise.finally(() => { if (timerId) clearTimeout(timerId); }),
+        new Promise((_, reject) => {
+          timerId = setTimeout(() => {
+            const err = new Error('Batas waktu koneksi Cloud habis.');
+            err.code = 'firestore/timeout';
+            reject(err);
+          }, ms);
+        })
+      ]);
+    }
 
     function notifyStatus(state, message, code = '') {
       if (typeof window.onCloudStatusChange === 'function') {
@@ -5504,45 +5693,97 @@ Dewi Lestari; 9C"></textarea>
     }
 
     function stopAllListeners() {
+      if (onlineFallbackTimer) { clearTimeout(onlineFallbackTimer); onlineFallbackTimer = null; }
       unsubscribers.forEach(fn => { try { fn(); } catch (e) {} });
       unsubscribers = [];
     }
 
-    // Mengubah pesan error Firebase menjadi instruksi singkat & jelas berbahasa Indonesia
+    // Mengubah pesan error Firebase Auth menjadi instruksi jelas berbahasa Indonesia
     function friendlyAuthError(err) {
       const code = String(err?.code || '');
       if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') {
-        return 'Anonymous Sign-in belum diaktifkan di Firebase Console.';
+        return 'Anonymous Sign-in belum diaktifkan di Firebase Console (Build → Authentication → Sign-in method).';
       }
       if (code === 'auth/unauthorized-domain') {
-        return `Domain "${window.location.hostname}" belum terdaftar di Authorized domains Firebase.`;
+        return `Domain "${window.location.hostname}" belum ditambahkan ke Authorized domains di Firebase Console.`;
       }
-      if (code === 'auth/invalid-api-key') {
-        return 'Konfigurasi Firebase API key tidak sesuai.';
+      if (code === 'auth/invalid-api-key' || code === 'auth/api-key-not-valid') {
+        return 'API key Firebase tidak valid. Periksa kembali nilai apiKey pada firebaseConfig permanen di index.html.';
       }
-      return 'Koneksi cloud belum aktif — permainan berjalan dalam mode sementara.';
+      if (code === 'auth/network-request-failed') {
+        return 'Gagal terhubung ke server Firebase. Periksa koneksi internet atau pemblokir iklan (AdBlock).';
+      }
+      return 'Koneksi autentikasi cloud gagal — permainan berjalan dalam mode sementara.';
+    }
+
+    // Mengubah pesan error Firestore menjadi instruksi jelas berbahasa Indonesia
+    function friendlyFirestoreError(err) {
+      const code = String(err?.code || '');
+      if (code === 'permission-denied') {
+        return 'Akses Firestore ditolak oleh Security Rules. Buka Menu Guru → Link & Cloud untuk menyalin Firestore Rules yang benar.';
+      }
+      if (code === 'not-found') {
+        return 'Database Firestore belum dibuat di Firebase Console (Build → Firestore Database → Create database).';
+      }
+      if (code === 'failed-precondition') {
+        return 'Firestore belum siap diakses. Pastikan mode database sudah aktif di Firebase Console.';
+      }
+      if (code === 'unavailable') {
+        return 'Server Firestore sedang tidak dapat dijangkau. Periksa koneksi internet Anda.';
+      }
+      return 'Gagal membaca/menulis data Firestore — periksa Security Rules & status database.';
+    }
+
+    function markFirestoreOnline() {
+      if (onlineFallbackTimer) { clearTimeout(onlineFallbackTimer); onlineFallbackTimer = null; }
+      if (!firestoreReadOk) {
+        firestoreReadOk = true;
+        notifyStatus('online', 'Terhubung ke Cloud! Hasil, kode siswa & kunci menu guru otomatis tersinkronisasi.');
+      }
+    }
+
+    function handleSnapshotError(err, sourceName) {
+      console.error(`Error listener ${sourceName}:`, err);
+      if (onlineFallbackTimer) { clearTimeout(onlineFallbackTimer); onlineFallbackTimer = null; }
+      firestoreReadOk = false;
+      const code = String(err?.code || 'firestore-error');
+      notifyStatus('offline', friendlyFirestoreError(err), code);
+    }
+
+    function handleWriteError(err, showWarningToast = true) {
+      console.error('Error tulis Firestore:', err);
+      const code = String(err?.code || 'firestore-write-error');
+      const msg = friendlyFirestoreError(err);
+      if (code === 'permission-denied' || code === 'not-found') {
+        firestoreReadOk = false;
+        notifyStatus('offline', msg, code);
+      }
+      if (showWarningToast && typeof window.showToast === 'function') {
+        window.showToast(`${msg} (${code})`, 'error', 4200);
+      }
     }
 
     async function setupListeners() {
       if (!currentUser || !db) return;
       stopAllListeners();
+      firestoreReadOk = false;
       const store = window.getMemoryStoreRef();
 
       // 1. Rekap Nilai (Publik - path sesuai RULE 1)
       const recordsCol = collection(db, 'artifacts', appId, 'public', 'data', 'records');
       unsubscribers.push(onSnapshot(recordsCol, (snap) => {
+        markFirestoreOnline();
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
         store.records = list;
         window.onCloudDataUpdated?.('records');
-      }, (err) => {
-        console.error('Error listener records:', err);
-      }));
+      }, (err) => handleSnapshotError(err, 'records')));
 
       // 2. Daftar Siswa & Kode Unik (Publik - path sesuai RULE 1)
       const rosterCol = collection(db, 'artifacts', appId, 'public', 'data', 'roster');
       unsubscribers.push(onSnapshot(rosterCol, (snap) => {
+        markFirestoreOnline();
         const list = [];
         snap.forEach(d => {
           const data = d.data() || {};
@@ -5556,36 +5797,40 @@ Dewi Lestari; 9C"></textarea>
         });
         store.roster = list;
         window.onCloudDataUpdated?.('roster');
-      }, (err) => {
-        console.error('Error listener roster:', err);
-      }));
+      }, (err) => handleSnapshotError(err, 'roster')));
 
       // 3. Pengaturan PIN Guru (Publik - hanya hash, tanpa PIN mentah)
       const pinDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'teacher_auth');
       unsubscribers.push(onSnapshot(pinDoc, (snap) => {
+        markFirestoreOnline();
         if (snap.exists() && snap.data()?.hash) {
           store.pinConfig = snap.data();
         }
-      }, (err) => {
-        console.error('Error listener teacher_auth:', err);
-      }));
+      }, (err) => handleSnapshotError(err, 'teacher_auth')));
 
       // 4. Pengaturan Kunci Menu Guru & Mode Kode Siswa (Publik - real-time ke semua HP siswa!)
       const accessDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'access_control');
       unsubscribers.push(onSnapshot(accessDoc, (snap) => {
+        markFirestoreOnline();
         if (snap.exists()) {
           const d = snap.data() || {};
+          const incomingMs = Number(d.updatedAtMs || 0);
+          const localMs = Number(store.accessControl?.updatedAtMs || 0);
+          const lockWindow = typeof window.getPendingAccessSyncUntil === 'function' ? window.getPendingAccessSyncUntil() : 0;
+          // Abaikan snapshot lama sementara perubahan kunci lokal baru saja diklik
+          if (Date.now() < lockWindow && incomingMs < localMs) return;
           store.accessControl = {
             teacherMenuLocked: Boolean(d.teacherMenuLocked),
             requireStudentCode: Boolean(d.requireStudentCode),
             requireNameConfirmOnLink: d.requireNameConfirmOnLink !== false,
-            updatedAtMs: Number(d.updatedAtMs || 0)
+            updatedAtMs: incomingMs
           };
+          if (typeof window.saveLocalAccessControl === 'function') {
+            window.saveLocalAccessControl(store.accessControl);
+          }
           window.onCloudDataUpdated?.('accessControl');
         }
-      }, (err) => {
-        console.error('Error listener access_control:', err);
-      }));
+      }, (err) => handleSnapshotError(err, 'access_control')));
 
       // 5. Sesi Pemain (Privat per userId sesuai RULE 1)
       const sessionDoc = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current');
@@ -5604,13 +5849,30 @@ Dewi Lestari; 9C"></textarea>
             window.onCloudDataUpdated?.('session');
           }
         }
-      }, (err) => {
-        console.error('Error listener session:', err);
-      }));
+      }, (err) => handleSnapshotError(err, 'session')));
+
+      // Batas waktu konfirmasi koneksi Firestore agar status tidak menggantung di "Cloud..."
+      onlineFallbackTimer = setTimeout(() => {
+        if (!firestoreReadOk && currentUser) {
+          notifyStatus('offline', 'Autentikasi berhasil, tetapi Firestore belum merespons. Pastikan database sudah dibuat & jaringan tidak diblokir.', 'firestore/timeout');
+        }
+      }, 6000);
     }
 
     async function connectCloud() {
       notifyStatus('connecting', 'Menghubungkan ke penyimpanan cloud...');
+
+      // Cegah koneksi sia-sia dengan config contoh/placeholder saat di-deploy ke Vercel
+      if (isPlaceholderFirebaseConfig(firebaseConfig)) {
+        currentUser = null;
+        notifyStatus(
+          'offline',
+          'Konfigurasi Firebase masih menggunakan contoh/placeholder atau belum lengkap. Periksa firebaseConfig di index.html lalu deploy ulang ke Vercel.',
+          'config/placeholder'
+        );
+        return;
+      }
+
       try {
         if (!app) {
           app = initializeApp(firebaseConfig);
@@ -5620,36 +5882,41 @@ Dewi Lestari; 9C"></textarea>
 
         // RULE 3: Autentikasi terlebih dahulu & await sebelum query Firestore
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
+          try {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } catch (tokenErr) {
+            // Fallback ke login anonim bila custom token berasal dari proyek lain (mis. preview)
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
         } else {
           const cred = await signInAnonymously(auth);
           currentUser = cred.user;
         }
 
         if (!currentUser) {
-          notifyStatus('offline', 'Gagal memperoleh sesi pengguna cloud.');
+          notifyStatus('offline', 'Gagal memperoleh sesi pengguna cloud.', 'auth/no-user');
           return;
         }
 
         await setupListeners();
-        notifyStatus('online', 'Terhubung ke Cloud! Hasil, kode siswa & kunci menu guru otomatis tersinkronisasi.');
       } catch (err) {
         currentUser = null;
-        notifyStatus('offline', friendlyAuthError(err), String(err?.code || ''));
+        notifyStatus('offline', friendlyAuthError(err), String(err?.code || 'auth/error'));
       }
     }
 
     // Bridge operasi penyimpanan ke Firestore (selalu dijaga if (!currentUser || !db) return false;)
     window.cloudBridge = {
-      isOnline: () => Boolean(currentUser && db),
+      isOnline: () => Boolean(currentUser && db && firestoreReadOk),
 
       saveSession: async (sessionData) => {
         if (!currentUser || !db) return false;
         try {
-          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current'), sessionData);
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current'), sanitizeForFirestore(sessionData));
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) { handleWriteError(e, false); return false; }
       },
 
       clearSession: async () => {
@@ -5657,15 +5924,15 @@ Dewi Lestari; 9C"></textarea>
         try {
           await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'current'));
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) { handleWriteError(e, false); return false; }
       },
 
       saveRecord: async (record) => {
         if (!currentUser || !db) return false;
         try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'records', record.id), record);
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'records', record.id), sanitizeForFirestore(record));
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) { handleWriteError(e, false); return false; }
       },
 
       deleteRecord: async (recordId) => {
@@ -5673,7 +5940,7 @@ Dewi Lestari; 9C"></textarea>
         try {
           await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'records', recordId));
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) { handleWriteError(e, true); return false; }
       },
 
       clearRecords: async () => {
@@ -5684,7 +5951,7 @@ Dewi Lestari; 9C"></textarea>
           snap.forEach(d => batch.delete(d.ref));
           await batch.commit();
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) { handleWriteError(e, true); return false; }
       },
 
       saveRosterBatch: async (items) => {
@@ -5694,12 +5961,12 @@ Dewi Lestari; 9C"></textarea>
           for (let i = 0; i < items.length; i += chunkSize) {
             const batch = writeBatch(db);
             items.slice(i, i + chunkSize).forEach(it => {
-              batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'roster', it.id), it);
+              batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'roster', it.id), sanitizeForFirestore(it));
             });
             await batch.commit();
           }
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) { handleWriteError(e, true); return false; }
       },
 
       deleteRosterItem: async (id) => {
@@ -5707,7 +5974,7 @@ Dewi Lestari; 9C"></textarea>
         try {
           await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'roster', id));
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) { handleWriteError(e, true); return false; }
       },
 
       clearRoster: async () => {
@@ -5718,23 +5985,29 @@ Dewi Lestari; 9C"></textarea>
           snap.forEach(d => batch.delete(d.ref));
           await batch.commit();
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) { handleWriteError(e, true); return false; }
       },
 
       savePinConfig: async (cfg) => {
         if (!currentUser || !db) return false;
         try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'teacher_auth'), cfg);
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'teacher_auth'), sanitizeForFirestore(cfg));
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) { handleWriteError(e, true); return false; }
       },
 
       saveAccessControl: async (ctrl) => {
-        if (!currentUser || !db) return false;
+        if (!currentUser || !db || !firestoreReadOk) return false;
         try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'access_control'), ctrl);
+          await withTimeout(
+            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'access_control'), sanitizeForFirestore(ctrl)),
+            4500
+          );
           return true;
-        } catch (e) { console.error(e); return false; }
+        } catch (e) {
+          if (e?.code !== 'firestore/timeout') handleWriteError(e, false);
+          return false;
+        }
       }
     };
 
